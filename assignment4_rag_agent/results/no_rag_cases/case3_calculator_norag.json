@@ -1,0 +1,52 @@
+{
+  "question": "按实验室服务器使用规范，某同学本周白天使用 GPU1 共 22 机时，周六 22:30 至次日 04:30 又连续使用了 6 小时，折算后本周总机时是多少？超出每周免费配额的部分需要支付多少费用？",
+  "answer": "根据实验室服务器使用规范，假设免费配额为每周 20 机时：\n\n- 白天使用 GPU1 共 22 机时  \n- 周六 22:30 至次日 04:30 使用了 6 小时  \n\n**总机时** = 22 + 6 = **28 机时**  \n**超出免费配额** = 28 - 20 = **8 机时**  \n\n若每机时费用为 1 元，则 **需支付费用** = 8 × 1 = **8 元**。  \n\n**答案**：本周总机时为 28 机时，超出免费配额部分需支付 8 元。",
+  "steps": [
+    {
+      "index": 1,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "未启用 RAG，直接由本地模型回答（不调用任何工具）",
+      "elapsed": 0.0,
+      "round": 1
+    },
+    {
+      "index": 2,
+      "type": "final",
+      "label": "✅ 最终答案",
+      "summary": "最终答案（234 字符，无文档检索）",
+      "elapsed": 1.349,
+      "round": 1
+    }
+  ],
+  "citations": [],
+  "stats": {
+    "model": "qwen3:8b",
+    "rag_enabled": false,
+    "retrieval_mode": "none",
+    "top_k": 4,
+    "max_steps": 6,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "retrieval_tool_calls": 0,
+    "retrieval_hits": 0,
+    "fallback_used": false,
+    "prompt_tokens": 122,
+    "completion_tokens": 166,
+    "eval_duration_ns": 1275040000,
+    "tokens_per_second": 130.19,
+    "steps_count": 2,
+    "citation_check": {
+      "cited": [],
+      "unmatched": [],
+      "count": 0,
+      "all_grounded": true
+    },
+    "elapsed": 1.349
+  },
+  "final": true,
+  "status": "done",
+  "model": "qwen3:8b",
+  "mode": "none",
+  "rag_enabled": false
+}

@@ -1,0 +1,59 @@
+{
+  "dataset": {
+    "dataset": "Multi30k en-de (bentrevett/multi30k)",
+    "num_pairs": {
+      "train": 28998,
+      "val": 1014,
+      "test": 1000
+    },
+    "vocab_size": 13668,
+    "min_freq": 2,
+    "max_len": 100,
+    "shared_vocab": true,
+    "avg_src_len": 15.083764397544659,
+    "avg_tgt_len": 14.592144285812815
+  },
+  "config": {
+    "epochs": 60,
+    "batch_size": 128,
+    "d_model": 512,
+    "n_layers": 6,
+    "n_heads": 8,
+    "d_ff": 2048,
+    "dropout": 0.1,
+    "label_smoothing": 0.1,
+    "warmup": 4000,
+    "min_freq": 2,
+    "max_len": 100,
+    "max_decode_len": 80,
+    "seed": 42,
+    "out_dir": "results",
+    "ckpt_dir": "checkpoints",
+    "data_dir": "data/multi30k",
+    "cache_path": "data/cache.pkl",
+    "no_amp": false,
+    "resume": "checkpoints/last.pt",
+    "eval_every": 1
+  },
+  "model_cfg": {
+    "d_model": 512,
+    "n_layers": 6,
+    "n_heads": 8,
+    "d_ff": 2048,
+    "dropout": 0.1,
+    "max_len": 5000,
+    "pad_idx": 1,
+    "tie_embeddings": true
+  },
+  "num_params_M": 58.15,
+  "device": "cuda",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "amp": "torch.bfloat16",
+  "total_train_min": 20.54,
+  "best_epoch": 56,
+  "best_val_bleu_greedy": 25.05,
+  "test_loss": 3.4661,
+  "test_bleu_greedy": 24.68,
+  "test_bleu_beam4": 25.27,
+  "beam_time_sec": 208.2
+}

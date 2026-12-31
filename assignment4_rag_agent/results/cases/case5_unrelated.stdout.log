@@ -1,0 +1,122 @@
+{
+  "question": "2024 年巴黎奥运会男子 100 米自由泳冠军是谁？",
+  "answer": "文档中未找到相关信息。",
+  "steps": [
+    {
+      "index": 1,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "第 1 轮：模型未调用检索工具就直接作答，触发兜底检索",
+      "elapsed": 0.089,
+      "round": 1
+    },
+    {
+      "index": 2,
+      "type": "fallback",
+      "label": "🛟 兜底检索",
+      "summary": "模型未先调用检索工具；系统自动执行混合检索（hybrid, top_k=4, 命中 4 个片段）",
+      "elapsed": 0.033,
+      "round": 1
+    },
+    {
+      "index": 3,
+      "type": "observation",
+      "label": "👀 观察",
+      "summary": "命中：Transformer原理笔记.md#2(0.0328)、课程作业说明.md#5(0.0315)、Transformer原理笔记.md#3(0.0311)、本地模型选型与显存估算.md#1(0.0298)",
+      "elapsed": 0.0,
+      "round": 1,
+      "detail": "[{\"chunk_id\": \"Transformer原理笔记.md#2\", \"score\": 0.032787, \"vector_score\": 0.3, \"bm25_score\": 2.7957}, {\"chunk_id\": \"课程作业说明.md#5\", \"score\": 0.031498, \"vector_score\": 0.2877, \"bm25_score\": 2.1202}, {\"chunk_id\": \"Transformer原理笔记.md#3\", \"score\": 0.031054, \"vector_score\": 0.2721, \"bm25_score\": 2.6682}, {\"chunk_id\": \"本地模型选型与显存估算.md#1\", \"score\": 0.029762, \"vector_score\": 0.2632, \"bm25_score\": 2.3161}]"
+    },
+    {
+      "index": 4,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "第 2 轮：已有足够信息，不再调用工具，生成最终答案",
+      "elapsed": 0.337,
+      "round": 2
+    },
+    {
+      "index": 5,
+      "type": "final",
+      "label": "✅ 最终答案",
+      "summary": "生成最终答案（11 字符）",
+      "elapsed": 0.0,
+      "round": 2
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "Transformer原理笔记.md#2",
+      "source": "Transformer原理笔记.md",
+      "title": "Transformer 原理笔记",
+      "heading": "一、整体结构：编码器—解码器",
+      "score": 0.032787,
+      "vector_score": 0.3,
+      "bm25_score": 2.7957,
+      "text": "条残差连接，随后做层归一化（Layer Normalization），即输出为 LayerNorm(x + Sublayer(x))。\n原论文给出两个主要规格：\n【一、整体结构：编码器—解码器】\n| 配置 | 层数 N | d_model | 注意力头数 h | d_ff | 参数量 |\n| --- | --- | --- | --- | --- | --- |\n| Transformer-base | 6 | 512 | 8 | 2048 | 约 65M（6500 万） |\n| Transformer-big | 6 | 1024 | 16 | 4096 | 约 213M（2.13 亿） |\nbase 模型共训练 100,000 步，使用 8 块 P100 GPU 约 12 小时；big 模型训练 300,000 步，耗时约 3.5 天。",
+      "origin": "fallback"
+    },
+    {
+      "chunk_id": "课程作业说明.md#5",
+      "source": "课程作业说明.md",
+      "title": "深度学习上机作业说明（2026 年秋季学期）",
+      "heading": "四、评分标准（作业4，满分 100 分）",
+      "score": 0.031498,
+      "vector_score": 0.2877,
+      "bm25_score": 2.1202,
+      "text": "| 技术深度 | 25 分 | 方案设计合理，体现检索、工具调用、提示词或混合检索等技术手段 |\n【四、评分标准（作业4，满分 100 分）】\n| 实验与分析 | 20 分 | 有真实测试记录和至少 2 组对比实验，分析有依据 |\n| 文档与规范 | 15 分 | README、报告、代码结构清晰，环境与启动步骤可复现 |\n【五、常见问题】\n**问：可以使用开源框架（如 Gradio、LangChain）吗？**\n答：可以。课程鼓励使用成熟工具，但需要在报告中说明哪些部分是自行实现的，且不得把框架自带的示例截图当作自己的运行结果。\n**问：可以远程调用外部模型 API 吗？**\n答：不可以。作业明确要求“本地”，所有推理都应在实验室服务器或自己的本机完成。",
+      "origin": "fallback"
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#3",
+      "source": "Transformer原理笔记.md",
+      "title": "Transformer 原理笔记",
+      "heading": "一、整体结构：编码器—解码器",
+      "score": 0.031054,
+      "vector_score": 0.2721,
+      "bm25_score": 2.6682,
+      "text": "base 模型共训练 100,000 步，使用 8 块 P100 GPU 约 12 小时；big 模型训练 300,000 步，耗时约 3.5 天。\n【一、整体结构：编码器—解码器】\n优化器使用 Adam，β1=0.9，β2=0.98，ε=1e-9，学习率在前 4000 步线性预热（warmup_steps=4000），之后按步数平方根倒数衰减。\nDropout 设为 0.1，标签平滑（label smoothing）为 0.1。\n【二、缩放点积注意力】\n注意力把查询 Q、键 K、值 V 映射为加权和：\nAttention(Q, K, V) = softmax(Q Kᵀ / √d_k) V",
+      "origin": "fallback"
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#1",
+      "source": "本地模型选型与显存估算.md",
+      "title": "本地模型选型与显存估算",
+      "heading": "本地模型选型与显存估算",
+      "score": 0.029762,
+      "vector_score": 0.2632,
+      "bm25_score": 2.3161,
+      "text": "【本地模型选型与显存估算】\n> 适用于实验室 A100 40GB 服务器上的本地大模型部署规划，配合《Ollama 本地部署手册》使用。\n【一、量化格式怎么看】\n模型权重通常以 16 位浮点数（FP16）训练和发布；量化是用更低位宽表示权重，以更小的显存换取接近的效果。常见格式的位宽与估算如下：\n| 量化格式 | 每参数位宽（约） | 每参数字节（约） | 相对 FP16 体积 | 说明 |\n| --- | --- | --- | --- | --- |\n| FP16 / F16 | 16 bit | 2.0 B | 100% | 原始半精度，几乎无损 |\n| Q8_0 | 8.5 bit | 1.06 B | 约 53% | 接近无损，体积约为 FP16 一半 |\n| Q5_K_M | 5.7 bit | 0.71 B | 约 36% | 质量与体积较均衡 |",
+      "origin": "fallback"
+    }
+  ],
+  "stats": {
+    "model": "qwen3:8b",
+    "rag_enabled": true,
+    "retrieval_mode": "hybrid",
+    "top_k": 4,
+    "max_steps": 6,
+    "llm_calls": 2,
+    "tool_calls": 0,
+    "retrieval_tool_calls": 0,
+    "retrieval_hits": 4,
+    "fallback_used": true,
+    "prompt_tokens": 3719,
+    "completion_tokens": 14,
+    "eval_duration_ns": 96873000,
+    "tokens_per_second": 144.52,
+    "steps_count": 5,
+    "citation_check": {
+      "cited": [],
+      "unmatched": [],
+      "count": 0,
+      "all_grounded": true
+    },
+    "elapsed": 0.46
+  },
+  "final": true,
+  "status": "done",
+  "model": "qwen3:8b",
+  "mode": "hybrid",
+  "rag_enabled": true
+}

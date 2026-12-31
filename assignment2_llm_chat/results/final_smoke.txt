@@ -1,0 +1,8 @@
+endpoints: ['/chat']
+chat params: ['message', 'model', 'system_prompt', 'temperature', 'max_new_tokens', 'think_enabled']
+model enum: ['qwen3:8b', 'deepseek-r1:14b', 'qwen3-vl:8b']
+elapsed_s: 0.911
+messages: [('user', '请只回复四个字：测试通过'), ('assistant', '测试通过')]
+thinking_md: '_（本次回答没有产生思考内容：未开启思考模式，或当前模型不输出思考过程。）_'
+stats_text: 总耗时 371 ms 首 token 延迟 335 ms 生成速度 82.5 tokens/s 生成 tokens 3 prompt tokens 54 模型加载 61 ms 模型：qwen3:8b ｜ 服务端总耗时：0.37 s（其中 prompt 预填充 48 ms） ｜ 解码阶段：3 tokens / 0.04 s ｜ 正文 4 字 ｜ 结束原因：stop
+textbox: ''

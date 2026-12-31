@@ -1,0 +1,35 @@
+{
+  "cols": 130,
+  "rows": 36,
+  "duration": 24.75,
+  "commands": [
+    {
+      "cmd": "cd /data/deeplearning_hw/projects/assignment1_transformer",
+      "enter_t": 3.022,
+      "done_t": 3.534,
+      "elapsed": 0.512,
+      "prompt_returned": true
+    },
+    {
+      "cmd": "python translate.py --ckpt checkpoints/best.pt --text \"A man is riding a horse on the beach.\" --beam 4",
+      "enter_t": 6.665,
+      "done_t": 13.838,
+      "elapsed": 7.173,
+      "prompt_returned": true
+    },
+    {
+      "cmd": "python translate.py --ckpt checkpoints/best.pt --text \"A little girl climbing into a wooden playhouse.\" --beam 4",
+      "enter_t": 17.136,
+      "done_t": 21.324,
+      "elapsed": 4.189,
+      "prompt_returned": true
+    },
+    {
+      "cmd": "grep -E '\"(gpu_name|num_params_M|best_epoch|best_val_bleu_greedy|test_bleu_greedy|test_bleu_beam4)\"' results/summary.json",
+      "enter_t": 24.734,
+      "done_t": 25.246,
+      "elapsed": 0.512,
+      "prompt_returned": true
+    }
+  ]
+}

@@ -1,0 +1,663 @@
+{
+  "schema_version": 2,
+  "built_at": "2026-12-21 20:44:03",
+  "embed_model": "bge-m3",
+  "embed_model_requested": "bge-m3",
+  "dim": 1024,
+  "chunk_size": 420,
+  "chunk_overlap": 80,
+  "rrf_k": 60,
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "tokenizer": "cjk-bigram+word"
+  },
+  "docs_dir": "/data/deeplearning_hw/projects/assignment4_rag_agent/docs",
+  "documents": [
+    {
+      "source": "Ollama本地部署手册.md",
+      "type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "chars": 3311,
+      "chunk_count": 11,
+      "size_bytes": 5132
+    },
+    {
+      "source": "RAG与向量检索笔记.md",
+      "type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "chars": 2696,
+      "chunk_count": 9,
+      "size_bytes": 5923
+    },
+    {
+      "source": "Transformer原理笔记.md",
+      "type": "markdown",
+      "title": "Transformer 原理笔记",
+      "chars": 2457,
+      "chunk_count": 9,
+      "size_bytes": 4682
+    },
+    {
+      "source": "实验室服务器使用规范.docx",
+      "type": "docx",
+      "title": "实验室服务器使用规范",
+      "chars": 1994,
+      "chunk_count": 7,
+      "size_bytes": 39226
+    },
+    {
+      "source": "本地模型选型与显存估算.md",
+      "type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "chars": 3430,
+      "chunk_count": 11,
+      "size_bytes": 5714
+    },
+    {
+      "source": "课程作业说明.md",
+      "type": "markdown",
+      "title": "深度学习上机作业说明（2026 年秋季学期）",
+      "chars": 1786,
+      "chunk_count": 6,
+      "size_bytes": 3995
+    },
+    {
+      "source": "课程补充通知.pdf",
+      "type": "pdf",
+      "title": "课程补充通知",
+      "chars": 1193,
+      "chunk_count": 4,
+      "size_bytes": 9985
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "Ollama本地部署手册.md#1",
+      "chunk_index": 1,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "text": "【Ollama 本地部署手册（实验室服务器 10.40.13.232）】\n> 本手册记录深度学习上机课程共享推理服务器的 Ollama 部署信息与常用命令，供作业2、作业3、作业4 共用。\n【一、服务器与硬件信息】\n- 主机名：ubuntu-Super-Server，内网地址 **10.40.13.232**，登录用户 `ubuntu`（已配置 SSH 免密）；\n- GPU：2 块 NVIDIA A100 40GB。其中 **GPU0 由管理员保留并被其他任务占用，任何同学不得使用或干扰 GPU0**；Ollama 固定绑定在 **GPU1（A100-PCIE-40GB，显存 40GB）** 上；\n- GPU1 当前空闲显存约 40GB，一次性可同时驻留一个对话模型（qwen3:8b）和一个向量模型（bge-m3）；",
+      "char_len": 363
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#2",
+      "chunk_index": 2,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "一、服务器与硬件信息",
+      "text": "- GPU1 当前空闲显存约 40GB，一次性可同时驻留一个对话模型（qwen3:8b）和一个向量模型（bge-m3）；\n【一、服务器与硬件信息】\n- 系统盘 `/` 仅剩约 4GB，**所有模型、项目、日志、缓存都必须放在 `/data/deeplearning_hw/` 下**，禁止向 `/tmp` 或 home 目录写入大文件；\n- 数据盘 `/data` 剩余约 190GB，模型目录为 `/data/deeplearning_hw/ollama_models`。\n【二、Ollama 服务信息】\n- 版本：Ollama **0.40.25**；\n- 服务地址：服务器本机 `http://127.0.0.1:11434`；\n- 日志文件：`/data/deeplearning_hw/logs/ollama.log`；",
+      "char_len": 365
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#3",
+      "chunk_index": 3,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "二、Ollama 服务信息",
+      "text": "- 日志文件：`/data/deeplearning_hw/logs/ollama.log`；\n【二、Ollama 服务信息】\n- **服务由管理员统一维护，请勿停止或重启 Ollama 进程**；拉取模型请使用 `tmux` 会话 `pulls` 中的统一任务，不要重复 `ollama pull`。\n【已准备的模型】\n| 模型 | 用途 | 磁盘占用 | 说明 |\n| --- | --- | --- | --- |\n| `qwen3:8b` | 对话 / Agent 主模型 | 约 5.2 GB（实测 5.23 GB） | 8.2B 参数，Q4_K_M 量化，支持工具调用；请求时建议带 `\"think\": false` 关闭思考模式 |\n| `deepseek-r1:14b` | 推理对比模型 | 约 9.0 GB（实测 8.99 GB） | 14.8B 参数，Q4_K_M 量化，擅长数学与推理，速度较慢 |",
+      "char_len": 411
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#4",
+      "chunk_index": 4,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "已准备的模型",
+      "text": "seek-r1:14b` | 推理对比模型 | 约 9.0 GB（实测 8.99 GB） | 14.8B 参数，Q4_K_M 量化，擅长数学与推理，速度较慢 |\n【已准备的模型】\n| `qwen3-vl:8b` | 视觉语言模型 | 约 6.2 GB（实测 6.19 GB） | 8.2B 参数，Q4_K_M 量化，支持图片理解，用于作业3 |\n| `bge-m3` | 中文向量模型（首选） | 约 1.16 GB | 566.70M 参数，F16，1024 维，多语言，通过 `/api/embed` 调用 |\n| `nomic-embed-text` | 英文/备用向量模型 | 约 0.27 GB（274 MB） | 137M 参数，F16，768 维，速度很快，当 bge-m3 尚未就绪或加载失败时作为回退 |",
+      "char_len": 361
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#5",
+      "chunk_index": 5,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "已准备的模型",
+      "text": "英文/备用向量模型 | 约 0.27 GB（274 MB） | 137M 参数，F16，768 维，速度很快，当 bge-m3 尚未就绪或加载失败时作为回退 |\n【已准备的模型】\n> 注意：不同模型的向量维度不同（bge-m3 为 1024 维，nomic-embed-text 为 768 维），切换向量模型后必须重建索引。\n【三、端口分配与 SSH 隧道】\n| 端口 | 用途 | 绑定地址 |\n| --- | --- | --- |\n| 11434 | Ollama HTTP API | 127.0.0.1 |\n| 7860 | 作业2 Gradio 聊天界面 | 127.0.0.1 |\n| 7861 | 作业3 多模态界面 | 127.0.0.1 |\n| 7862 | 作业4 本地文档问答 Agent 界面 | 127.0.0.1 |",
+      "char_len": 374
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#6",
+      "chunk_index": 6,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "三、端口分配与 SSH 隧道",
+      "text": "| 7861 | 作业3 多模态界面 | 127.0.0.1 |\n| 7862 | 作业4 本地文档问答 Agent 界面 | 127.0.0.1 |\n【三、端口分配与 SSH 隧道】\nGradio 服务必须设置 `server_name=\"127.0.0.1\"`，不允许直接监听 0.0.0.0。在 Windows 本机通过 SSH 隧道访问：\n```powershell\nssh -N -L 11434:127.0.0.1:11434 -L 7862:127.0.0.1:7862 ubuntu@10.40.13.232\n```\n隧道建立后，在 Windows 浏览器打开 `http://127.0.0.1:7862/` 即可，同时可直接请求 `http://127.0.0.1:11434/api/tags`。",
+      "char_len": 359
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#7",
+      "chunk_index": 7,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "四、常用命令",
+      "text": "ows 浏览器打开 `http://127.0.0.1:7862/` 即可，同时可直接请求 `http://127.0.0.1:11434/api/tags`。\n【四、常用命令】\n```bash\n# 查看模型列表与运行状态\ncurl -s http://127.0.0.1:11434/api/tags\ncurl -s http://127.0.0.1:11434/api/ps\n# 对话（qwen3:8b 关闭思考模式，适合 Agent 工具调用）\ncurl -s http://127.0.0.1:11434/api/chat -d '{\n\"model\": \"qwen3:8b\",\n\"messages\": [{\"role\": \"user\", \"content\": \"你好\"}],\n\"stream\": false,\n\"think\": false\n}'",
+      "char_len": 376
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#8",
+      "chunk_index": 8,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "四、常用命令",
+      "text": "\"stream\": false,\n\"think\": false\n}'\n【四、常用命令】\n# 向量化（bge-m3 返回 1024 维向量）\ncurl -s http://127.0.0.1:11434/api/embed -d '{\n  \"model\": \"bge-m3\",\n  \"input\": [\"本地文档问答\", \"向量检索\"]\n}'\n```\n返回结果中，`/api/chat` 的 `message.content` 为回答，`message.tool_calls` 为工具调用列表，`eval_count` 与 `eval_duration` 可用于计算生成速度（tokens/s = eval_count ÷ eval_duration × 10⁹）。\n`/api/embed` 的 `embeddings` 字段是与输入顺序对应的向量列表。",
+      "char_len": 377
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#9",
+      "chunk_index": 9,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "五、项目与日志目录规范",
+      "text": "`/api/embed` 的 `embeddings` 字段是与输入顺序对应的向量列表。\n【五、项目与日志目录规范】\n- 课程项目目录：`/data/deeplearning_hw/projects/assignment4_rag_agent/`（作业4），作业2、作业3 分别使用 `assignment2_llm_chat` 与 `assignment3_multimodal`；\n- Python 环境：`/data/deeplearning_hw/venv/bin/python`（已安装 gradio、requests、pypdf、python-docx、numpy、matplotlib）；\n- 后台常驻使用 tmux：每个作业独占一个会话（作业2 为 `a2`、作业3 为 `a3`、作业4 为 `a4`），不要操作他人的 tmux 会话；\n-\n启动示例：`tmux\nnew-session\n-d\n-s\na4\n'cd",
+      "char_len": 415
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#10",
+      "chunk_index": 10,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "五、项目与日志目录规范",
+      "text": "-\n启动示例：`tmux\nnew-session\n-d\n-s\na4\n'cd\n【五、项目与日志目录规范】\n/data/deeplearning_hw/projects/assignment4_rag_agent\n&&\n/data/deeplearning_hw/venv/bin/python\napp.py\n>\n/data/deeplearning_hw/logs/a4.log\n2>&1'`。\n【六、排错提示】\n1. 接口返回 `model ... not found`：说明模型尚未拉取完成，用 `/api/tags` 确认；\n2. 首次请求某个模型耗时较长，是 Ollama 正在把权重加载进 GPU1 显存，属正常现象；后续请求会复用已加载模型；\n3. 若 qwen3:8b 返回内容为空但 `thinking` 字段很长，请检查请求体是否包含 `\"think\": false`；",
+      "char_len": 393
+    },
+    {
+      "chunk_id": "Ollama本地部署手册.md#11",
+      "chunk_index": 11,
+      "source": "Ollama本地部署手册.md",
+      "doc_type": "markdown",
+      "title": "Ollama 本地部署手册（实验室服务器 10.40.13.232）",
+      "heading": "六、排错提示",
+      "text": "3. 若 qwen3:8b 返回内容为空但 `thinking` 字段很长，请检查请求体是否包含 `\"think\": false`；\n【六、排错提示】\n4. 端口 7862 无法访问时，先检查服务器上 tmux 会话 `a4` 与日志 `/data/deeplearning_hw/logs/a4.log`，再检查 Windows 侧 SSH 隧道是否存活。",
+      "char_len": 179
+    },
+    {
+      "chunk_id": "RAG与向量检索笔记.md#1",
+      "chunk_index": 1,
+      "source": "RAG与向量检索笔记.md",
+      "doc_type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "heading": "RAG 与向量检索笔记",
+      "text": "【RAG 与向量检索笔记】\n> 整理自课程第 9 讲“检索增强生成”及项目实现过程中的工程经验。\n【一、为什么需要 RAG】\n大语言模型的参数知识存在三个问题：一是知识截止于训练数据的时间点；二是无法获知企业内部或课程私有文档；三是容易产生“幻觉”，在不知道答案时仍编造看似合理的内容。检索增强生成（Retrieval-Augmented Generation，RAG）在生成之前先从外部文档库中检索相关内容，把原文片段作为上下文交给模型，从而让回答有据可查，并可以标注引用出处。\n一个完整的 RAG 系统分为两个阶段：**离线索引**（加载文档 → 分块 → 向量化 → 建立索引）与**在线问答**（问题改写/向量化 → 混合检索 → 组织上下文 → 模型生成带引用的回答）。\n【二、文档切块策略】\n文档不能整篇塞进上下文，需要切成大小适中的块（chunk）：",
+      "char_len": 382
+    },
+    {
+      "chunk_id": "RAG与向量检索笔记.md#2",
+      "chunk_index": 2,
+      "source": "RAG与向量检索笔记.md",
+      "doc_type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "heading": "二、文档切块策略",
+      "text": "【二、文档切块策略】\n文档不能整篇塞进上下文，需要切成大小适中的块（chunk）：\n- **块太小**：单个块缺少上下文，检索命中后模型无法理解完整语义；\n- **块太大**：一个块里混入多个主题，向量表示被稀释，检索精度下降，还会浪费上下文窗口。\n本项目采用的参数是：目标块大小约 **420 字符**，块间重叠 **80 字符**，最大不超过 500 字符。\n切分时先按 Markdown 标题分节，再按“段落 → 换行 → 句号/问号/感叹号 → 分号/逗号 → 空格”递归细分，每个块保留所属标题作为前缀，并记录 `source`（文件名）、`chunk_id`（文件名#块号）、`heading` 等元数据。\n重叠部分可以避免关键句恰好落在切块边界而被截断。\n【三、Embedding 与余弦相似度】\n向量模型（embedding model）把一段文本映射为固定维度的稠密向量，语义相近的文本在向量空间中距离更近。",
+      "char_len": 413
+    },
+    {
+      "chunk_id": "RAG与向量检索笔记.md#3",
+      "chunk_index": 3,
+      "source": "RAG与向量检索笔记.md",
+      "doc_type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "heading": "三、Embedding 与余弦相似度",
+      "text": "【三、Embedding 与余弦相似度】\n向量模型（embedding model）把一段文本映射为固定维度的稠密向量，语义相近的文本在向量空间中距离更近。\n本项目主选 `bge-m3`：输出 **1024 维**向量，支持多语言，最大输入长度 8192 tokens，模型文件约 1.16GB；备用模型 `nomic-embed-text` 输出 768 维向量，文件约 274MB。\n向量入库前做 L2 归一化，此后内积就等于余弦相似度：\ncos(a, b) = (a · b) / (‖a‖ · ‖b‖)\n取值范围为 [-1, 1]，越大越相似。",
+      "char_len": 276
+    },
+    {
+      "chunk_id": "RAG与向量检索笔记.md#4",
+      "chunk_index": 4,
+      "source": "RAG与向量检索笔记.md",
+      "doc_type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "heading": "三、Embedding 与余弦相似度",
+      "text": "cos(a, b) = (a · b) / (‖a‖ · ‖b‖)\n取值范围为 [-1, 1]，越大越相似。\n【三、Embedding 与余弦相似度】\n例如 a = [1, 2, 2]，b = [2, 1, 0]：内积 a·b = 1×2 + 2×1 + 2×0 = 4；‖a‖ = √(1+4+4) = 3；‖b‖ = √(4+1+0) = √5 ≈ 2.2361；因此 cos(a, b) = 4 / (3 × 2.2361) ≈ 0.5963。\n若向量已归一化，则只需一次矩阵乘法即可算出查询与全部块之间的相似度。\n纯向量检索的弱点是：对型号、数字、专有名词等精确字面匹配不够敏感，例如查询“7862 端口”时，语义相近但不含该端口的段落也可能排到前面。\n【四、BM25 关键词检索】\nBM25 是经典的概率检索模型，根据查询词在文档中的词频（TF）、逆文档频率（IDF）和文档长度做打分：",
+      "char_len": 398
+    },
+    {
+      "chunk_id": "RAG与向量检索笔记.md#5",
+      "chunk_index": 5,
+      "source": "RAG与向量检索笔记.md",
+      "doc_type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "heading": "四、BM25 关键词检索",
+      "text": "【四、BM25 关键词检索】\nBM25 是经典的概率检索模型，根据查询词在文档中的词频（TF）、逆文档频率（IDF）和文档长度做打分：\nscore(D, Q) = Σ IDF(q_i) · f(q_i, D)·(k₁+1) / ( f(q_i, D) + k₁·(1 − b + b·|D|/avgdl) )\n其中 f(q_i, D) 是词项 q_i 在文档 D 中的词频，|D| 是文档长度，avgdl 是平均文档长度；参数取 k₁ = 1.5、b = 0.75。IDF 常用形式为 IDF(q_i) = ln( (N − n(q_i) + 0.5) / (n(q_i) + 0.5) + 1 )，N 为文档总数，n(q_i) 为包含该词的文档数。",
+      "char_len": 325
+    },
+    {
+      "chunk_id": "RAG与向量检索笔记.md#6",
+      "chunk_index": 6,
+      "source": "RAG与向量检索笔记.md",
+      "doc_type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "heading": "四、BM25 关键词检索",
+      "text": "F(q_i) = ln( (N − n(q_i) + 0.5) / (n(q_i) + 0.5) + 1 )，N 为文档总数，n(q_i) 为包含该词的文档数。\n【四、BM25 关键词检索】\n中文没有天然空格分词。为了不依赖额外词典，本项目对连续汉字串切分为**字符二元组（bigram）**，例如“向量检索”切成“向量”“量检”“检索”，同时保留长度不超过 8 的完整汉字串，英文和数字按单词切分并转小写。\n【五、RRF 混合检索】\n向量检索偏向语义，BM25 偏向字面匹配，二者互补。融合方法采用倒数排名融合（Reciprocal Rank Fusion，RRF）：\nRRF(d) = Σ_r 1 / (k + rank_r(d))\n其中 rank_r(d) 是文档 d 在检索器 r 中的名次（从 1 开始），k 为平滑常数，通常取 60。RRF 只依赖名次，不需要对两种分数做归一化。",
+      "char_len": 396
+    },
+    {
+      "chunk_id": "RAG与向量检索笔记.md#7",
+      "chunk_index": 7,
+      "source": "RAG与向量检索笔记.md",
+      "doc_type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "heading": "五、RRF 混合检索",
+      "text": "其中 rank_r(d) 是文档 d 在检索器 r 中的名次（从 1 开始），k 为平滑常数，通常取 60。RRF 只依赖名次，不需要对两种分数做归一化。\n【五、RRF 混合检索】\n示例：k = 60 时，块 A 在向量检索中排第 1、在 BM25 中排第 4，得分 = 1/61 + 1/64 ≈ 0.01639 + 0.01563 = 0.03202；块 B 在向量检索中排第 2、在 BM25 中排第 1，得分 = 1/62 + 1/61 ≈ 0.01613 + 0.01639 = 0.03252。\n虽然块 A 在向量检索中更靠前，但块 B 在两个检索器中都名列前茅，综合得分更高，最终排在前面。\n本项目在混合检索时分别取向量和 BM25 的前 4×top_k 个候选，用 RRF 融合后取前 top_k 个；同时支持 `hybrid`、`vector`、`bm25` 三种模式以及按文件名过滤。",
+      "char_len": 402
+    },
+    {
+      "chunk_id": "RAG与向量检索笔记.md#8",
+      "chunk_index": 8,
+      "source": "RAG与向量检索笔记.md",
+      "doc_type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "heading": "六、RAG 中的 Agent 与工具调用",
+      "text": "同时支持 `hybrid`、`vector`、`bm25` 三种模式以及按文件名过滤。\n【六、RAG 中的 Agent 与工具调用】\n传统 RAG 是“一次检索 + 一次生成”的固定流水线。Agent 化的 RAG 让大模型自主决定何时检索、检索什么、是否需要再读原文、是否需要计算：\n1. 模型看到用户问题和工具列表（检索、列文档、读文档、计算器等）；\n2. 模型输出工具调用（tool call），程序执行工具并把结果作为观察返回；\n3. 模型根据观察决定再次调用工具或给出最终回答。\n这样既能处理多跳问题（先检索 A 得到线索，再检索 B 或读原文核对），也能在文档不足时调用计算器完成数值计算，还能在文档库没有相关内容时明确拒答。为了防止小模型偷懒不检索直接作答，工程上需要加入“强制兜底检索”机制：当模型前两轮没有调用检索工具时，由程序自动执行一次混合检索并把结果作为上下文注入，再让模型据此作答。",
+      "char_len": 404
+    },
+    {
+      "chunk_id": "RAG与向量检索笔记.md#9",
+      "chunk_index": 9,
+      "source": "RAG与向量检索笔记.md",
+      "doc_type": "markdown",
+      "title": "RAG 与向量检索笔记",
+      "heading": "七、检索质量的常见改进",
+      "text": "模型偷懒不检索直接作答，工程上需要加入“强制兜底检索”机制：当模型前两轮没有调用检索工具时，由程序自动执行一次混合检索并把结果作为上下文注入，再让模型据此作答。\n【七、检索质量的常见改进】\n- 查询扩展：对用户问题生成多个关键词或子问题分别检索，再做结果融合；\n- 重排序（Rerank）：用交叉编码器对初检结果重新打分；\n- 元数据过滤：限定文件名、文档类型或章节后再检索；\n- 引用校验：检查回答中出现的 [来源: 文件名#块号] 是否都来自实际检索结果，防止模型编造出处。",
+      "char_len": 239
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#1",
+      "chunk_index": 1,
+      "source": "Transformer原理笔记.md",
+      "doc_type": "markdown",
+      "title": "Transformer 原理笔记",
+      "heading": "Transformer 原理笔记",
+      "text": "【Transformer 原理笔记】\n> 整理自课程第 3～5 讲与论文《Attention Is All You Need》（Vaswani 等，2017），用于作业1 复习。\n【一、整体结构：编码器—解码器】\n原始 Transformer 由 6 层编码器（Encoder）和 6 层解码器（Decoder）堆叠而成。\n每个编码器层包含两个子层：多头自注意力（Multi-Head Self-Attention）和逐位置前馈网络（Position-wise Feed-Forward Network）；每个解码器层在此基础上多出一个“编码器—解码器交叉注意力”子层。\n每个子层外面都有一条残差连接，随后做层归一化（Layer Normalization），即输出为 LayerNorm(x + Sublayer(x))。\n原论文给出两个主要规格：",
+      "char_len": 375
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#2",
+      "chunk_index": 2,
+      "source": "Transformer原理笔记.md",
+      "doc_type": "markdown",
+      "title": "Transformer 原理笔记",
+      "heading": "一、整体结构：编码器—解码器",
+      "text": "条残差连接，随后做层归一化（Layer Normalization），即输出为 LayerNorm(x + Sublayer(x))。\n原论文给出两个主要规格：\n【一、整体结构：编码器—解码器】\n| 配置 | 层数 N | d_model | 注意力头数 h | d_ff | 参数量 |\n| --- | --- | --- | --- | --- | --- |\n| Transformer-base | 6 | 512 | 8 | 2048 | 约 65M（6500 万） |\n| Transformer-big | 6 | 1024 | 16 | 4096 | 约 213M（2.13 亿） |\nbase 模型共训练 100,000 步，使用 8 块 P100 GPU 约 12 小时；big 模型训练 300,000 步，耗时约 3.5 天。",
+      "char_len": 375
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#3",
+      "chunk_index": 3,
+      "source": "Transformer原理笔记.md",
+      "doc_type": "markdown",
+      "title": "Transformer 原理笔记",
+      "heading": "一、整体结构：编码器—解码器",
+      "text": "base 模型共训练 100,000 步，使用 8 块 P100 GPU 约 12 小时；big 模型训练 300,000 步，耗时约 3.5 天。\n【一、整体结构：编码器—解码器】\n优化器使用 Adam，β1=0.9，β2=0.98，ε=1e-9，学习率在前 4000 步线性预热（warmup_steps=4000），之后按步数平方根倒数衰减。\nDropout 设为 0.1，标签平滑（label smoothing）为 0.1。\n【二、缩放点积注意力】\n注意力把查询 Q、键 K、值 V 映射为加权和：\nAttention(Q, K, V) = softmax(Q Kᵀ / √d_k) V",
+      "char_len": 298
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#4",
+      "chunk_index": 4,
+      "source": "Transformer原理笔记.md",
+      "doc_type": "markdown",
+      "title": "Transformer 原理笔记",
+      "heading": "二、缩放点积注意力",
+      "text": "注意力把查询 Q、键 K、值 V 映射为加权和：\nAttention(Q, K, V) = softmax(Q Kᵀ / √d_k) V\n【二、缩放点积注意力】\n其中 d_k 是每个头的键向量维度。除以 √d_k 是为了防止点积过大导致 softmax 饱和、梯度变小。以 base 模型为例，d_model=512、h=8，则每个头的维度 d_k = d_v = 512 / 8 = 64，缩放因子 √64 = 8。\n自注意力有三个关键性质：\n1. **置换不变性**：若不打乱位置编码，交换输入顺序只会交换输出顺序，因此必须额外加入位置信息；\n2. **计算复杂度**：序列长度为 n、维度为 d 时，自注意力时间复杂度为 O(n²·d)，主要来自 n×n 的注意力矩阵；当 n=128、h=8 时，8 个头共有 8 × 128 × 128 = 131,072 个注意力权重；",
+      "char_len": 390
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#5",
+      "chunk_index": 5,
+      "source": "Transformer原理笔记.md",
+      "doc_type": "markdown",
+      "title": "Transformer 原理笔记",
+      "heading": "二、缩放点积注意力",
+      "text": "当 n=128、h=8 时，8 个头共有 8 × 128 × 128 = 131,072 个注意力权重；\n【二、缩放点积注意力】\n3. **并行性**：训练时所有位置可同时计算，不像 RNN 需要逐步传递隐状态。\n解码器中的自注意力必须加因果掩码（causal mask），把当前位置之后的所有位置在 softmax 前置为负无穷，保证预测第 t 个词时只能看到前 t 个词。编码器—解码器交叉注意力中，Q 来自解码器上一层的输出，K 和 V 来自编码器最后一层的输出。\n【三、多头注意力】\n把 Q、K、V 分别通过 h 组独立的线性投影降到 d_model/h 维，每组独立计算缩放点积注意力，再把 h 个头的结果拼接（concat）并做一次输出投影：",
+      "char_len": 327
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#6",
+      "chunk_index": 6,
+      "source": "Transformer原理笔记.md",
+      "doc_type": "markdown",
+      "title": "Transformer 原理笔记",
+      "heading": "三、多头注意力",
+      "text": "Q、K、V 分别通过 h 组独立的线性投影降到 d_model/h 维，每组独立计算缩放点积注意力，再把 h 个头的结果拼接（concat）并做一次输出投影：\n【三、多头注意力】\nMultiHead(Q, K, V) = Concat(head_1, …, head_h) W_O，其中 head_i = Attention(Q W_i^Q, K W_i^K, V W_i^V)。\n多头机制让模型在不同表示子空间中同时关注不同位置的关系。base 模型中每个投影矩阵 W_i^Q、W_i^K、W_i^V 的形状都是 512 × 64，四个投影（含输出投影 W_O，形状 512 × 512）合计参数量为 4 × 512 × 512 = 1,048,576，约 1.05M。\n【四、位置编码】\n由于注意力本身不包含顺序信息，Transformer 在输入嵌入上直接相加位置编码。原论文使用正弦/余弦函数：",
+      "char_len": 401
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#7",
+      "chunk_index": 7,
+      "source": "Transformer原理笔记.md",
+      "doc_type": "markdown",
+      "title": "Transformer 原理笔记",
+      "heading": "四、位置编码",
+      "text": "【四、位置编码】\n由于注意力本身不包含顺序信息，Transformer 在输入嵌入上直接相加位置编码。原论文使用正弦/余弦函数：\nPE(pos, 2i) = sin(pos / 10000^(2i/d_model))，PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))。\n其中 pos 是词在序列中的位置，i 是维度序号（0 ≤ i < d_model/2）。这种编码的好处是任意固定偏移 k 的位置编码都可以表示为 PE(pos+k) 的线性变换，便于模型学习相对位置。后续工作也提出了可学习位置编码、旋转位置编码（RoPE，被 LLaMA、Qwen 等模型采用）等改进方案。",
+      "char_len": 309
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#8",
+      "chunk_index": 8,
+      "source": "Transformer原理笔记.md",
+      "doc_type": "markdown",
+      "title": "Transformer 原理笔记",
+      "heading": "五、前馈网络与嵌入层",
+      "text": "后续工作也提出了可学习位置编码、旋转位置编码（RoPE，被 LLaMA、Qwen 等模型采用）等改进方案。\n【五、前馈网络与嵌入层】\n逐位置前馈网络是一个两层全连接网络：FFN(x) = max(0, x W_1 + b_1) W_2 + b_2，中间维度 d_ff=2048 是 d_model 的 4 倍。base 模型每个前馈子层约含 2 × 512 × 2048 ≈ 2.1M 个参数。\n输入词通过嵌入矩阵映射到 d_model 维，论文中词嵌入矩阵与输出层（softmax 前）的线性层共享权重，并把嵌入乘以 √d_model。输入词表使用 BPE 子词切分，英文—德文翻译任务共享约 37,000 个词表大小。",
+      "char_len": 311
+    },
+    {
+      "chunk_id": "Transformer原理笔记.md#9",
+      "chunk_index": 9,
+      "source": "Transformer原理笔记.md",
+      "doc_type": "markdown",
+      "title": "Transformer 原理笔记",
+      "heading": "六、复习要点",
+      "text": "输入词表使用 BPE 子词切分，英文—德文翻译任务共享约 37,000 个词表大小。\n【六、复习要点】\n- 注意力的计算量随序列长度平方增长，长上下文推理的 KV Cache 与显存开销也与此相关；\n- 每个头的维度、缩放因子、多头参数量是作业1 的常考计算；\n- 编码器层数是 6，base 隐藏维度 512、头数 8、FFN 维度 2048，这些数字要能默写并与后续本地模型规格（如 qwen3:8b 的 36 层、8 个 KV 头）区分开。",
+      "char_len": 223
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#1",
+      "chunk_index": 1,
+      "source": "实验室服务器使用规范.docx",
+      "doc_type": "docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "text": "实验室 GPU 服务器使用规范\n课程组 · 2026 年修订版 · 适用于作业2、作业3、作业4 及课程内其他上机任务\n一、适用范围与账号管理\n本规范适用于深度学习上机课程共享推理服务器（主机名 ubuntu-Super-Server，内网地址 10.40.13.232，登录用户 ubuntu）。\n服务器配备 2 块 NVIDIA A100 40GB 显卡，其中 GPU0 由管理员保留并运行其他任务，任何同学不得占用、干扰 GPU0；GPU1（A100-PCIE-40GB）供课程作业共享使用，Ollama 服务固定绑定在 GPU1 上，端口 11434。",
+      "char_len": 280
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#2",
+      "chunk_index": 2,
+      "source": "实验室服务器使用规范.docx",
+      "doc_type": "docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "text": "GPU1（A100-PCIE-40GB）供课程作业共享使用，Ollama 服务固定绑定在 GPU1 上，端口 11434。\n每位同学使用本人学号对应的账号登录，禁止转借账号或多人共用同一账号。所有课程作业项目统一放在 /data/deeplearning_hw/projects/ 下，作业4 的目录为 /data/deeplearning_hw/projects/assignment4_rag_agent。\n二、机时配额与计费规则\n1. 免费配额：每人每周享有 24 GPU 小时的免费机时，配额在每周一 10:00 重置。\n2. 超额计费：超出每周免费配额的部分，按 4 元 / GPU·小时的单价从导师项目经费中扣除；单月超额费用累计达到 200 元时，将被暂停使用，需提交书面说明并经导师确认后方可恢复。",
+      "char_len": 357
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#3",
+      "chunk_index": 3,
+      "source": "实验室服务器使用规范.docx",
+      "doc_type": "docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "text": "单月超额费用累计达到 200 元时，将被暂停使用，需提交书面说明并经导师确认后方可恢复。\n3. 夜间优惠：每日 22:00 至次日 08:00 期间使用的机时按 50% 折算，即实际运行 1 小时只计 0.5 机时，跨时段任务按分钟分段分别计入白天与夜间。\n4. 计费示例：某同学本周在白天时段使用 GPU1 共 16 机时，周三 22:00 至周四 02:00 连续使用 4 小时，折算为 4 × 0.5 = 2 机时，本周合计 18 机时，未超出 24 机时免费配额，无需付费。若某周折算后合计 27 机时，则超出 27 − 24 = 3 机时，需支付 3 × 4 = 12 元。\n三、机时统计与使用报表\n1. 每位同学须在每周五 18:00 前在学习通“服务器使用报表”板块提交不超过 200 字的使用摘要，说明本周任务、使用时段与结果；连续两周未提交者暂停机时 3 天。",
+      "char_len": 389
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#4",
+      "chunk_index": 4,
+      "source": "实验室服务器使用规范.docx",
+      "doc_type": "docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "text": "位同学须在每周五 18:00 前在学习通“服务器使用报表”板块提交不超过 200 字的使用摘要，说明本周任务、使用时段与结果；连续两周未提交者暂停机时 3 天。\n2. 严禁空占 GPU：没有实际计算任务却让进程占用显存超过 30 分钟，视为空占。首次发现给予警告，累计两次暂停机时 7 天。\n3. 推理服务应通过 tmux 后台运行并独占会话（作业2 使用 a2、作业3 使用 a3、作业4 使用 a4），不得操作他人的 tmux 会话；Ollama 由管理员统一维护，任何人不得停止或重启。\n四、数据存放与磁盘规范\n1. 所有数据、虚拟环境、日志均放在 /data/deeplearning_hw/ 下：项目目录为 /data/deeplearning_hw/projects/，模型目录为 /data/deeplearning_hw/ollama_models，日志目录为 /data/deeplearning_hw/logs。",
+      "char_len": 416
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#5",
+      "chunk_index": 5,
+      "source": "实验室服务器使用规范.docx",
+      "doc_type": "docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "text": "cts/，模型目录为 /data/deeplearning_hw/ollama_models，日志目录为 /data/deeplearning_hw/logs。\n2. 系统盘 / 剩余空间仅约 4GB，禁止在 /、/tmp 或用户主目录写入超过 100MB 的文件，pip 缓存放 /data 下。\n3. 单个文件大小不得超过 2GB，单个项目目录总大小不得超过 50GB；数据集自动备份保留 30 天，超过 90 天的模型 checkpoint 由管理员定期清理，请自行保留必要副本。\n五、临时扩容申请\n因实验需要超出每周免费配额时，须至少提前 24 小时在学习通提交临时扩容申请，写明起止时间、使用的 GPU 编号与预计机时；申请经导师签字确认后生效，单次扩容最长 72 小时，每人每月最多申请 2 次。\n六、违规处理\n1. 首次违规给予书面警告；第二次违规暂停账号 7 天。",
+      "char_len": 390
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#6",
+      "chunk_index": 6,
+      "source": "实验室服务器使用规范.docx",
+      "doc_type": "docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "text": "申请经导师签字确认后生效，单次扩容最长 72 小时，每人每月最多申请 2 次。\n六、违规处理\n1. 首次违规给予书面警告；第二次违规暂停账号 7 天。\n2. 占用 GPU0、干扰他人任务或造成他人数据丢失的，须提交事故报告，并取消本学期评优资格；情节严重的按课程管理规定处理。\n3. 禁止在服务器上运行与课程无关的任务（包括挖矿、长时间游戏渲染、对外提供公共推理服务等）。\n七、故障报修与联系方式\n管理员值班时间为工作日 9:00–18:00。紧急故障请在学习通“服务器报修”板块留言，并附上 tmux 会话名、命令与日志路径，课程助教会在 4 小时内响应。\n附表：关键参数速查\n项目 | 数值 | 说明\n每周免费机时 | 24 GPU 小时 | 每周一 10:00 重置\n超额单价 | 4 元 / GPU·小时 | 从导师项目经费扣除\n夜间优惠时段 | 22:00 至次日 08:00 | 按 50% 折算机时",
+      "char_len": 406
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#7",
+      "chunk_index": 7,
+      "source": "实验室服务器使用规范.docx",
+      "doc_type": "docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "text": "超额单价 | 4 元 / GPU·小时 | 从导师项目经费扣除\n夜间优惠时段 | 22:00 至次日 08:00 | 按 50% 折算机时\n单文件大小上限 | 2GB | 项目目录总量上限 50GB\n备份保留期 | 30 天 | checkpoint 超过 90 天清理\n临时扩容最长时长 | 72 小时 | 需提前 24 小时申请",
+      "char_len": 166
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#1",
+      "chunk_index": 1,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "本地模型选型与显存估算",
+      "text": "【本地模型选型与显存估算】\n> 适用于实验室 A100 40GB 服务器上的本地大模型部署规划，配合《Ollama 本地部署手册》使用。\n【一、量化格式怎么看】\n模型权重通常以 16 位浮点数（FP16）训练和发布；量化是用更低位宽表示权重，以更小的显存换取接近的效果。常见格式的位宽与估算如下：\n| 量化格式 | 每参数位宽（约） | 每参数字节（约） | 相对 FP16 体积 | 说明 |\n| --- | --- | --- | --- | --- |\n| FP16 / F16 | 16 bit | 2.0 B | 100% | 原始半精度，几乎无损 |\n| Q8_0 | 8.5 bit | 1.06 B | 约 53% | 接近无损，体积约为 FP16 一半 |\n| Q5_K_M | 5.7 bit | 0.71 B | 约 36% | 质量与体积较均衡 |",
+      "char_len": 386
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#2",
+      "chunk_index": 2,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "一、量化格式怎么看",
+      "text": "| Q5_K_M | 5.7 bit | 0.71 B | 约 36% | 质量与体积较均衡 |\n【一、量化格式怎么看】\n| Q4_K_M | 4.8 bit | 0.60 B | 约 30% | **最常用的默认量化**，显存友好，质量损失较小 |\n| Q3_K_M | 3.9 bit | 0.49 B | 约 25% | 更省显存，但小模型质量下降明显 |\n粗略估算权重体积的公式：**权重体积(GB) ≈ 参数量(B) × 每参数字节数**。注意实际 GGUF 文件还包含少量元数据与对齐开销，所以按公式算出的数值与文件大小会有几个百分点的出入。\n【二、本项目候选模型一览】\n| 模型 | 参数量 | 发布/常见量化 | 量化后文件大小 | 上下文长度 | 主要用途 |\n| --- | --- | --- | --- | --- | --- |",
+      "char_len": 377
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#3",
+      "chunk_index": 3,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "二、本项目候选模型一览",
+      "text": "| --- | --- | --- | --- | --- | --- |\n【二、本项目候选模型一览】\n| `qwen3:8b` | 8.2B | Q4_K_M | 5.2 GB | 4096 / 8192 可调 | 对话与 Agent 工具调用主模型 |\n| `deepseek-r1:14b` | 14.8B | Q4_K_M | 9.0 GB | 4096 / 8192 可调 | 数学与推理对比模型 |\n| `qwen3-vl:8b` | 8.2B（Ollama 参数计数，另含视觉编码模块） | Q4_K_M | 约 6.2 GB | 4096 | 图文多模态任务（作业3） |\n| `bge-m3` | 0.568B（568M） | F16 | 约 1.16 GB | 8192 tokens | 向量化（1024 维） |",
+      "char_len": 368
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#4",
+      "chunk_index": 4,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "二、本项目候选模型一览",
+      "text": "| `bge-m3` | 0.568B（568M） | F16 | 约 1.16 GB | 8192 tokens | 向量化（1024 维） |\n【二、本项目候选模型一览】\n| `nomic-embed-text` | 0.137B（137M） | F16 | 0.27 GB（274 MB） | 2048 tokens | 备用向量化（768 维） |\n由公式可以验证：qwen3:8b 若保持 FP16 权重，体积为 8.2 × 2 = **16.4 GB**；deepseek-r1:14b 的 FP16 权重为 14.8 × 2 = **29.6 GB**。量化到 Q4_K_M 后分别降到 5.2GB 和 9.0GB，约为 FP16 的 32% 和 30%，这也是 40GB 显卡能同时驻留多模型的关键。",
+      "char_len": 358
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#5",
+      "chunk_index": 5,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "三、KV Cache 显存估算",
+      "text": "量化到 Q4_K_M 后分别降到 5.2GB 和 9.0GB，约为 FP16 的 32% 和 30%，这也是 40GB 显卡能同时驻留多模型的关键。\n【三、KV Cache 显存估算】\n推理时，已经生成的每个 token 在每个注意力层都要缓存 Key 和 Value 向量，这部分显存称为 KV Cache。对于分组查询注意力（GQA）模型，估算公式为：\nKV Cache 字节数 = 2（K 和 V）× 层数 L × KV 头数 H_kv × 每头维度 d_head × 序列长度 S × 批大小 B × 每元素字节数。\n其中 FP16 缓存的每元素字节数为 2。两个主模型的规格：\n- `qwen3:8b`：L = 36 层，H_kv = 8，d_head = 128；\n- `deepseek-r1:14b`：L = 48 层，H_kv = 8，d_head = 128。\n**例 1：qwen3:8b，批大小 B = 1。**",
+      "char_len": 418
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#6",
+      "chunk_index": 6,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "三、KV Cache 显存估算",
+      "text": "- `deepseek-r1:14b`：L = 48 层，H_kv = 8，d_head = 128。\n**例 1：qwen3:8b，批大小 B = 1。**\n【三、KV Cache 显存估算】\n每 token 的 KV Cache = 2 × 36 × 8 × 128 × 2 字节 = 147,456 字节 = 144 KiB。\n- 上下文 4096：144 KiB × 4096 = 589,824 KiB = 576 MiB（约 0.56 GiB）；\n- 上下文 8192：144 KiB × 8192 = 1,179,648 KiB = 1152 MiB = **1.125 GiB**。",
+      "char_len": 299
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#7",
+      "chunk_index": 7,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "三、KV Cache 显存估算",
+      "text": "- 上下文 8192：144 KiB × 8192 = 1,179,648 KiB = 1152 MiB = **1.125 GiB**。\n【三、KV Cache 显存估算】\n**例 2：deepseek-r1:14b，批大小 B = 1。**\n每 token 的 KV Cache = 2 × 48 × 8 × 128 × 2 字节 = 196,608 字节 = 192 KiB。\n- 上下文 4096：768 MiB（0.75 GiB）；\n- 上下文 8192：1536 MiB = **1.5 GiB**。\n【四、总显存估算与算例】\n总显存 ≈ 权重 + KV Cache + 运行时开销（CUDA 上下文、计算缓冲区等，经验值取 0.5～0.8GB，视觉模型还要额外加约 0.5GB 图像编码开销）。\n| 场景 | 权重 | KV Cache | 运行时开销 | 估算总显存 |",
+      "char_len": 393
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#8",
+      "chunk_index": 8,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "四、总显存估算与算例",
+      "text": "| 场景 | 权重 | KV Cache | 运行时开销 | 估算总显存 |\n【四、总显存估算与算例】\n| --- | --- | --- | --- | --- |\n| qwen3:8b，Q4_K_M，4096 上下文，B=1 | 5.2 GB | 0.5625 GiB | 0.5 GB | 约 6.26 GB |\n| qwen3:8b，Q4_K_M，8192 上下文，B=1 | 5.2 GB | 1.125 GiB | 0.5 GB | 约 **6.83 GB** |\n| qwen3:8b，Q4_K_M，8192 上下文，B=4 | 5.2 GB | 4.5 GiB | 0.5 GB | 约 10.2 GB |\n| deepseek-r1:14b，Q4_K_M，8192 上下文，B=1 | 9.0 GB | 1.5 GiB | 0.6 GB | 约 **11.1 GB** |",
+      "char_len": 395
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#9",
+      "chunk_index": 9,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "四、总显存估算与算例",
+      "text": "eepseek-r1:14b，Q4_K_M，8192 上下文，B=1 | 9.0 GB | 1.5 GiB | 0.6 GB | 约 **11.1 GB** |\n【四、总显存估算与算例】\n**算例：实验室服务器 GPU1（A100 40GB）的容量规划。**\n1. 单跑 qwen3:8b（8192 上下文）加 bge-m3 向量模型：6.83 + 1.2 = 8.03 GB；\n2. 同时驻留 qwen3:8b 与 deepseek-r1:14b（均为 8192 上下文，B=1），再加 bge-m3：6.83 + 11.1 + 1.2 = 19.13 GB；\n3. 若预留 2GB 显存给系统与显存碎片，还可用于批处理的空间约为 40 − 2 − 19.13 = 18.87 GB。若把批大小从 B=1 提到 B=4，qwen3:8b 的 KV Cache 从 1.125 GiB 增加到 4.5 GiB，额外多占 3.375 GiB。",
+      "char_len": 420
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#10",
+      "chunk_index": 10,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "五、向量索引的存储开销",
+      "text": "若把批大小从 B=1 提到 B=4，qwen3:8b 的 KV Cache 从 1.125 GiB 增加到 4.5 GiB，额外多占 3.375 GiB。\n【五、向量索引的存储开销】\n向量用 float32 保存：bge-m3 每个 1024 维向量占 1024 × 4 = 4096 字节（4 KiB）。\n以本项目 7 份示例文档为例，切块后共约 56 个块，向量文件约 224 KB（56 × 4 KiB），占用很小，可以整体载入内存并与查询向量做一次矩阵乘法。\n即使文档库扩大到 10,000 个块，向量文件也只有约 40.96 MB（约 39.06 MiB），用 numpy 做精确余弦检索仍然只需要毫秒级时间。\n【六、选型建议】\n- **日常 Agent 与问答**：首选 qwen3:8b（Q4_K_M），8B 级别在中文指令遵循和工具调用上表现稳定，8192 上下文仅需约 6.8GB 总显存，延迟低；",
+      "char_len": 408
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#11",
+      "chunk_index": 11,
+      "source": "本地模型选型与显存估算.md",
+      "doc_type": "markdown",
+      "title": "本地模型选型与显存估算",
+      "heading": "六、选型建议",
+      "text": "gent 与问答**：首选 qwen3:8b（Q4_K_M），8B 级别在中文指令遵循和工具调用上表现稳定，8192 上下文仅需约 6.8GB 总显存，延迟低；\n【六、选型建议】\n- **需要复杂数学推理的对比实验**：可切换 deepseek-r1:14b，但其解码更慢，且响应里可能包含较长的思考过程；\n- **多模态任务**：使用 qwen3-vl:8b；\n- **向量化**：中文优先 bge-m3（1024 维，检索质量更好），资源紧张或模型未就绪时用 nomic-embed-text（768 维）应急；\n- **上下文与批大小**：上下文越长、批越大，KV Cache 线性增长；在 40GB 显存内，8192 上下文、批大小 1～4 都是安全区间，但应避免无界增长导致 OOM。",
+      "char_len": 347
+    },
+    {
+      "chunk_id": "课程作业说明.md#1",
+      "chunk_index": 1,
+      "source": "课程作业说明.md",
+      "doc_type": "markdown",
+      "title": "深度学习上机作业说明（2026 年秋季学期）",
+      "heading": "深度学习上机作业说明（2026 年秋季学期）",
+      "text": "【深度学习上机作业说明（2026 年秋季学期）】\n> 课程：深度学习与大规模预训练模型上机实践\n> 适用对象：2026 级硕士研究生（选修本课程的全部同学）\n> 版本：v1.2，2025 年 12 月 20 日发布\n【一、课程上机作业总览】\n本学期共布置 4 次上机作业，全部为个人独立完成。4 次作业按加权方式计入课程总评成绩，权重分别为：作业1 占 40%，作业2 占 20%，作业3 占 20%，作业4 占 20%。平时出勤与课堂提问不计入总评，但缺勤超过 3 次将取消期末考试资格。\n| 作业 | 主题 | 主要内容 | 占总评比例 |\n| --- | --- | --- | --- |\n| 作业1 | Transformer 原理与实现 | 手写多头自注意力、位置编码，并完成一个小型序列建模实验 | 40% |",
+      "char_len": 362
+    },
+    {
+      "chunk_id": "课程作业说明.md#2",
+      "chunk_index": 2,
+      "source": "课程作业说明.md",
+      "doc_type": "markdown",
+      "title": "深度学习上机作业说明（2026 年秋季学期）",
+      "heading": "一、课程上机作业总览",
+      "text": "| 作业1 | Transformer 原理与实现 | 手写多头自注意力、位置编码，并完成一个小型序列建模实验 | 40% |\n【一、课程上机作业总览】\n| 作业2 | 本地 LLM 对话系统 | 在实验室服务器上部署 Ollama，实现带历史记录的中文聊天界面 | 20% |\n| 作业3 | 多模态图文问答 | 调用视觉语言模型完成图片描述与图表问答 | 20% |\n| 作业4 | 自选项目：本地 Agent | 自行选题并实现一个可在本地运行的 Agent 应用 | 20% |\n【二、作业4 的具体要求】\n作业4 的题目是“自己做一个项目，Agent 本地”。同学可以自选方向，但必须同时满足以下条件：\n1. **真实可运行**：代码能够在实验室服务器（10.40.13.232）上实际启动，并通过 SSH 隧道访问；\n2. **本地模型**：推理必须调用本机 Ollama 服务中的本地模型，不得依赖在线付费 API；",
+      "char_len": 415
+    },
+    {
+      "chunk_id": "课程作业说明.md#3",
+      "chunk_index": 3,
+      "source": "课程作业说明.md",
+      "doc_type": "markdown",
+      "title": "深度学习上机作业说明（2026 年秋季学期）",
+      "heading": "二、作业4 的具体要求",
+      "text": "2. **本地模型**：推理必须调用本机 Ollama 服务中的本地模型，不得依赖在线付费 API；\n【二、作业4 的具体要求】\n3. **Agent 能力**：程序中要体现“模型自主决定调用工具—观察结果—再决策”的循环，而不是单轮问答；\n4. **多格式数据**：项目至少处理 6 份自建文档，其中至少 1 份为 PDF 或 DOCX 格式；\n5. **完整交付**：提交源代码、README、中文实验报告（1500～3000 字）以及真实运行结果；报告与代码打包成一个压缩包。\n选题建议包括：本地文档 RAG 问答 Agent、代码库阅读助手、实验数据整理 Agent、多轮学习计划助手等。无论选择哪个方向，都需要在报告中说明设计动机、系统架构与实测结果。\n【三、提交方式与命名规范】\n- 提交平台：课程 Git 仓库 `dl-hw-2026`，同时将压缩包上传到学习通“作业4”入口；",
+      "char_len": 396
+    },
+    {
+      "chunk_id": "课程作业说明.md#4",
+      "chunk_index": 4,
+      "source": "课程作业说明.md",
+      "doc_type": "markdown",
+      "title": "深度学习上机作业说明（2026 年秋季学期）",
+      "heading": "三、提交方式与命名规范",
+      "text": "【三、提交方式与命名规范】\n- 提交平台：课程 Git 仓库 `dl-hw-2026`，同时将压缩包上传到学习通“作业4”入口；\n- 目录命名：`学号_姓名/assignment4`，例如 `20262001_张三/assignment4`；\n- 截止时间：**2026 年 1 月 15 日 23:59（北京时间）**；\n- 迟交规则：每迟交 1 天扣总评成绩的 10%，最多允许迟交 3 天，超过 3 天不再接收；\n- 报告中如需引用公开资料或开源代码，必须给出出处；直接复制他人代码且未注明的，按抄袭处理，本次作业记 0 分。\n【四、评分标准（作业4，满分 100 分）】\n| 评分项 | 分值 | 说明 |\n| --- | --- | --- |\n| 功能完整性 | 40 分 | 核心功能可稳定运行，演示流程完整，异常情况有处理 |\n| 技术深度 | 25 分 | 方案设计合理，体现检索、工具调用、提示词或混合检索等技术手段 |",
+      "char_len": 420
+    },
+    {
+      "chunk_id": "课程作业说明.md#5",
+      "chunk_index": 5,
+      "source": "课程作业说明.md",
+      "doc_type": "markdown",
+      "title": "深度学习上机作业说明（2026 年秋季学期）",
+      "heading": "四、评分标准（作业4，满分 100 分）",
+      "text": "| 技术深度 | 25 分 | 方案设计合理，体现检索、工具调用、提示词或混合检索等技术手段 |\n【四、评分标准（作业4，满分 100 分）】\n| 实验与分析 | 20 分 | 有真实测试记录和至少 2 组对比实验，分析有依据 |\n| 文档与规范 | 15 分 | README、报告、代码结构清晰，环境与启动步骤可复现 |\n【五、常见问题】\n**问：可以使用开源框架（如 Gradio、LangChain）吗？**\n答：可以。课程鼓励使用成熟工具，但需要在报告中说明哪些部分是自行实现的，且不得把框架自带的示例截图当作自己的运行结果。\n**问：可以远程调用外部模型 API 吗？**\n答：不可以。作业明确要求“本地”，所有推理都应在实验室服务器或自己的本机完成。",
+      "char_len": 332
+    },
+    {
+      "chunk_id": "课程作业说明.md#6",
+      "chunk_index": 6,
+      "source": "课程作业说明.md",
+      "doc_type": "markdown",
+      "title": "深度学习上机作业说明（2026 年秋季学期）",
+      "heading": "五、常见问题",
+      "text": "**问：可以远程调用外部模型 API 吗？**\n答：不可以。作业明确要求“本地”，所有推理都应在实验室服务器或自己的本机完成。\n【五、常见问题】\n**问：如果总评想达到某个目标分数，应该如何分配？**\n答：总评成绩 = 作业1 × 40% + 作业2 × 20% + 作业3 × 20% + 作业4 × 20%，每部分按百分制计分。可以用加权公式反推每次作业至少需要多少分。",
+      "char_len": 187
+    },
+    {
+      "chunk_id": "课程补充通知.pdf#1",
+      "chunk_index": 1,
+      "source": "课程补充通知.pdf",
+      "doc_type": "pdf",
+      "title": "课程补充通知",
+      "heading": "",
+      "text": "《深度学习上机实践》作业4 补充通知与答疑课程组 · 2025 年 12 月 22 日 · 适用于 2026 年秋季学期\n一、作业4 文档与报告要求\n1. 自建文档：不少于 6 份，主题互不重复，每份不少于 1.5KB；其中至少 1 份为 PDF 或 DOCX 格式，用于验证多格式文档加载能力。\n2. 实验报告：正文 1500～3000 字，须包含不少于 5 个测试问题，并覆盖单跳事实检索、跨文档多跳、需要计算器、列举文档、文档外无关问题拒答五类场景；对比实验至少 2 组，全部数据必须来自真实运行。\n3. 报告截图：至少 4 张，建议分别为 Gradio 主界面、Agent 执行轨迹面板、引用来源面板、文档管理（上传与重建索引）页面。\n4. 成绩占比：作业4 仍按《课程作业说明》执行，占总评成绩的 20%，本补充通知不改变总评构成。\n二、演示预约与检查安排",
+      "char_len": 383
+    },
+    {
+      "chunk_id": "课程补充通知.pdf#2",
+      "chunk_index": 2,
+      "source": "课程补充通知.pdf",
+      "doc_type": "pdf",
+      "title": "课程补充通知",
+      "heading": "",
+      "text": "4. 成绩占比：作业4 仍按《课程作业说明》执行，占总评成绩的 20%，本补充通知不改变总评构成。\n二、演示预约与检查安排\n1. 预约方式：2026 年 1 月 5 日 10:00 起在学习通“作业4 演示预约”板块登记，预约截止时间为 2026 年 1 月 9 日 18:00。\n2. 演示流程：每人 8 分钟，其中项目介绍 1 分钟、现场演示 4 分钟、提问 3 分钟。演示时通过 S SH 隧道访问服务器 127.0.0.1:7862 端口的 Gradio 界面。\n3. 时间节点：2026 年 1 月 15 日 23:59 为最终提交截止时间；1 月 16 日至 18 日集中评阅；1月 20 日公布作业4 成绩。",
+      "char_len": 311
+    },
+    {
+      "chunk_id": "课程补充通知.pdf#3",
+      "chunk_index": 3,
+      "source": "课程补充通知.pdf",
+      "doc_type": "pdf",
+      "title": "课程补充通知",
+      "heading": "",
+      "text": "3. 时间节点：2026 年 1 月 15 日 23:59 为最终提交截止时间；1 月 16 日至 18 日集中评阅；1月 20 日公布作业4 成绩。\n三、技术深度评分补充说明作业4 评分标准中“技术深度”一项共 25 分，细分为三部分：混合检索（向量检索 + 关键词检索 +RRF 融合）实现 10 分；Agent 工具调用循环（模型自主决策、工具执行、结果回填）10 分；兜底与容错机制（如模型未检索时的强制检索、工具参数解析容错）5 分。\n四、常见问题答疑问：可以调用在线大模型 API 吗？答：不可以。推理必须使用本地 Ollama 服务中的模型，允许使用公开开源模型，但需在报告中列出模型名称、版本与量化格式。",
+      "char_len": 310
+    },
+    {
+      "chunk_id": "课程补充通知.pdf#4",
+      "chunk_index": 4,
+      "source": "课程补充通知.pdf",
+      "doc_type": "pdf",
+      "title": "课程补充通知",
+      "heading": "",
+      "text": "答：不可以。推理必须使用本地 Ollama 服务中的模型，允许使用公开开源模型，但需在报告中列出模型名称、版本与量化格式。\n问：bge-m3 还在下载，能否先用其他向量模型？答：可以。项目实现了向量模型回退机制，bge-m3未就绪时可临时使用 nomic-embed-text（768 维），但切换模型后需要重建索引，并在报告中说明实际使用的模型。\n问：报告中可以引用其他同学的结果吗？答：所有测试数据必须来自本人项目的真实运行，禁止编造或抄袭；引用公开资料需注明出处。\n五、提交材料清单\n① 源代码（含 README 与启动脚本）；② 中文实验报告 PDF；③ results 目录下的测试证据（测试记录、索引日志、界面日志）；④ 自建示例文档。材料统一放入“学号_姓名/assignment4”目录后打包提交。\n深度学习上机实践 · 作业4 补充通知  第 1/1 页",
+      "char_len": 386
+    }
+  ],
+  "stats": {
+    "built_at": "2026-12-21 20:44:03",
+    "docs_count": 7,
+    "chunks_count": 57,
+    "dim": 1024,
+    "embed_model": "bge-m3",
+    "embed_model_requested": "bge-m3",
+    "embed_seconds": 1.226,
+    "total_seconds": 1.394,
+    "vector_file_bytes": 233472,
+    "chunk_chars": {
+      "min": 166,
+      "avg": 356.0,
+      "max": 420
+    },
+    "warnings": []
+  }
+}

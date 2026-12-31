@@ -1,0 +1,1698 @@
+{
+  "generated_at": "2026-12-21 20:43:15",
+  "index": {
+    "ready": true,
+    "docs_count": 7,
+    "chunks": 57,
+    "dim": 1024,
+    "embed_model": "bge-m3",
+    "built_at": "2026-12-21 20:42:55",
+    "chunk_chars": {
+      "min": 166,
+      "avg": 356.0,
+      "max": 420
+    },
+    "chunk_size": 420,
+    "chunk_overlap": 80,
+    "stats": {
+      "built_at": "2026-12-21 20:42:55",
+      "docs_count": 7,
+      "chunks_count": 57,
+      "dim": 1024,
+      "embed_model": "bge-m3",
+      "embed_model_requested": "bge-m3",
+      "embed_seconds": 1.303,
+      "total_seconds": 5.486,
+      "vector_file_bytes": 233472,
+      "chunk_chars": {
+        "min": 166,
+        "avg": 356.0,
+        "max": 420
+      },
+      "warnings": []
+    }
+  },
+  "top_k": 4,
+  "query_count": 11,
+  "summary": [
+    {
+      "mode": "vector",
+      "top1_acc": 0.9091,
+      "hit@4": 1.0,
+      "mrr": 0.9545,
+      "keyword_coverage@4": 0.9,
+      "kw_full_hits": "9/10"
+    },
+    {
+      "mode": "bm25",
+      "top1_acc": 0.8182,
+      "hit@4": 1.0,
+      "mrr": 0.9091,
+      "keyword_coverage@4": 0.9,
+      "kw_full_hits": "9/10"
+    },
+    {
+      "mode": "hybrid",
+      "top1_acc": 0.9091,
+      "hit@4": 1.0,
+      "mrr": 0.9545,
+      "keyword_coverage@4": 1.0,
+      "kw_full_hits": "10/10"
+    }
+  ],
+  "queries": [
+    {
+      "id": 1,
+      "query": "作业4 占总评成绩的百分比",
+      "expect_sources": [
+        "课程作业说明.md"
+      ],
+      "keywords": [],
+      "results": {
+        "vector": {
+          "top1_source": "课程补充通知.pdf",
+          "top1_correct": false,
+          "first_expected_rank": 2,
+          "hit@4": true,
+          "mrr": 0.5,
+          "keywords_expected": [],
+          "keywords_matched": [],
+          "keyword_coverage": null,
+          "hits": [
+            {
+              "chunk_id": "课程补充通知.pdf#2",
+              "source": "课程补充通知.pdf",
+              "score": 0.603409,
+              "vector_score": 0.6034,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "课程作业说明.md#4",
+              "source": "课程作业说明.md",
+              "score": 0.600261,
+              "vector_score": 0.6003,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "课程作业说明.md#6",
+              "source": "课程作业说明.md",
+              "score": 0.583355,
+              "vector_score": 0.5834,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#1",
+              "source": "课程补充通知.pdf",
+              "score": 0.573604,
+              "vector_score": 0.5736,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "课程补充通知.pdf",
+          "top1_correct": false,
+          "first_expected_rank": 2,
+          "hit@4": true,
+          "mrr": 0.5,
+          "keywords_expected": [],
+          "keywords_matched": [],
+          "keyword_coverage": null,
+          "hits": [
+            {
+              "chunk_id": "课程补充通知.pdf#2",
+              "source": "课程补充通知.pdf",
+              "score": 18.135274,
+              "vector_score": null,
+              "bm25_score": 18.1353
+            },
+            {
+              "chunk_id": "课程作业说明.md#6",
+              "source": "课程作业说明.md",
+              "score": 15.669884,
+              "vector_score": null,
+              "bm25_score": 15.6699
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#1",
+              "source": "课程补充通知.pdf",
+              "score": 15.095285,
+              "vector_score": null,
+              "bm25_score": 15.0953
+            },
+            {
+              "chunk_id": "课程作业说明.md#1",
+              "source": "课程作业说明.md",
+              "score": 13.60935,
+              "vector_score": null,
+              "bm25_score": 13.6094
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "课程补充通知.pdf",
+          "top1_correct": false,
+          "first_expected_rank": 2,
+          "hit@4": true,
+          "mrr": 0.5,
+          "keywords_expected": [],
+          "keywords_matched": [],
+          "keyword_coverage": null,
+          "hits": [
+            {
+              "chunk_id": "课程补充通知.pdf#2",
+              "source": "课程补充通知.pdf",
+              "score": 0.032787,
+              "vector_score": 0.6034,
+              "bm25_score": 18.1353
+            },
+            {
+              "chunk_id": "课程作业说明.md#6",
+              "source": "课程作业说明.md",
+              "score": 0.032002,
+              "vector_score": 0.5834,
+              "bm25_score": 15.6699
+            },
+            {
+              "chunk_id": "课程作业说明.md#4",
+              "source": "课程作业说明.md",
+              "score": 0.031514,
+              "vector_score": 0.6003,
+              "bm25_score": 11.1761
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#1",
+              "source": "课程补充通知.pdf",
+              "score": 0.031498,
+              "vector_score": 0.5736,
+              "bm25_score": 15.0953
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "query": "提交截止时间 迟交 扣分",
+      "expect_sources": [
+        "课程作业说明.md"
+      ],
+      "keywords": [
+        "2026 年 1 月 15 日",
+        "10%"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "课程作业说明.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "2026 年 1 月 15 日",
+            "10%"
+          ],
+          "keywords_matched": [
+            "2026 年 1 月 15 日",
+            "10%"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "课程作业说明.md#4",
+              "source": "课程作业说明.md",
+              "score": 0.671477,
+              "vector_score": 0.6715,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#7",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.603676,
+              "vector_score": 0.6037,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#2",
+              "source": "课程补充通知.pdf",
+              "score": 0.599415,
+              "vector_score": 0.5994,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#3",
+              "source": "课程补充通知.pdf",
+              "score": 0.590233,
+              "vector_score": 0.5902,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "课程补充通知.pdf",
+          "top1_correct": false,
+          "first_expected_rank": 2,
+          "hit@4": true,
+          "mrr": 0.5,
+          "keywords_expected": [
+            "2026 年 1 月 15 日",
+            "10%"
+          ],
+          "keywords_matched": [
+            "2026 年 1 月 15 日",
+            "10%"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "课程补充通知.pdf#2",
+              "source": "课程补充通知.pdf",
+              "score": 14.944506,
+              "vector_score": null,
+              "bm25_score": 14.9445
+            },
+            {
+              "chunk_id": "课程作业说明.md#4",
+              "source": "课程作业说明.md",
+              "score": 14.818164,
+              "vector_score": null,
+              "bm25_score": 14.8182
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#3",
+              "source": "课程补充通知.pdf",
+              "score": 11.485482,
+              "vector_score": null,
+              "bm25_score": 11.4855
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#5",
+              "source": "实验室服务器使用规范.docx",
+              "score": 5.474929,
+              "vector_score": null,
+              "bm25_score": 5.4749
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "课程作业说明.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "2026 年 1 月 15 日",
+            "10%"
+          ],
+          "keywords_matched": [
+            "2026 年 1 月 15 日",
+            "10%"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "课程作业说明.md#4",
+              "source": "课程作业说明.md",
+              "score": 0.032522,
+              "vector_score": 0.6715,
+              "bm25_score": 14.8182
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#2",
+              "source": "课程补充通知.pdf",
+              "score": 0.032266,
+              "vector_score": 0.5994,
+              "bm25_score": 14.9445
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#3",
+              "source": "课程补充通知.pdf",
+              "score": 0.031498,
+              "vector_score": 0.5902,
+              "bm25_score": 11.4855
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#6",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.030769,
+              "vector_score": 0.587,
+              "bm25_score": 3.6404
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "query": "qwen3:8b 模型文件大小",
+      "expect_sources": [
+        "本地模型选型与显存估算.md",
+        "Ollama本地部署手册.md"
+      ],
+      "keywords": [
+        "5.2"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "本地模型选型与显存估算.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "5.2"
+          ],
+          "keywords_matched": [
+            "5.2"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "本地模型选型与显存估算.md#3",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.728901,
+              "vector_score": 0.7289,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#4",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.683553,
+              "vector_score": 0.6836,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#8",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.664345,
+              "vector_score": 0.6643,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#10",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.647298,
+              "vector_score": 0.6473,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "本地模型选型与显存估算.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "5.2"
+          ],
+          "keywords_matched": [],
+          "keyword_coverage": 0.0,
+          "hits": [
+            {
+              "chunk_id": "本地模型选型与显存估算.md#2",
+              "source": "本地模型选型与显存估算.md",
+              "score": 9.463343,
+              "vector_score": null,
+              "bm25_score": 9.4633
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#7",
+              "source": "实验室服务器使用规范.docx",
+              "score": 7.58681,
+              "vector_score": null,
+              "bm25_score": 7.5868
+            },
+            {
+              "chunk_id": "RAG与向量检索笔记.md#3",
+              "source": "RAG与向量检索笔记.md",
+              "score": 7.243943,
+              "vector_score": null,
+              "bm25_score": 7.2439
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#5",
+              "source": "实验室服务器使用规范.docx",
+              "score": 7.04187,
+              "vector_score": null,
+              "bm25_score": 7.0419
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "本地模型选型与显存估算.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "5.2"
+          ],
+          "keywords_matched": [
+            "5.2"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "本地模型选型与显存估算.md#2",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.031545,
+              "vector_score": 0.6137,
+              "bm25_score": 9.4633
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#10",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.03101,
+              "vector_score": 0.6473,
+              "bm25_score": 5.241
+            },
+            {
+              "chunk_id": "RAG与向量检索笔记.md#3",
+              "source": "RAG与向量检索笔记.md",
+              "score": 0.029762,
+              "vector_score": 0.5656,
+              "bm25_score": 7.2439
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#8",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.029031,
+              "vector_score": 0.6643,
+              "bm25_score": 2.4748
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "query": "KV Cache 估算 8192 上下文 qwen3:8b",
+      "expect_sources": [
+        "本地模型选型与显存估算.md"
+      ],
+      "keywords": [
+        "1.125",
+        "8192"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "本地模型选型与显存估算.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1.125",
+            "8192"
+          ],
+          "keywords_matched": [
+            "1.125",
+            "8192"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "本地模型选型与显存估算.md#8",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.722703,
+              "vector_score": 0.7227,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#7",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.713537,
+              "vector_score": 0.7135,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#9",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.682654,
+              "vector_score": 0.6827,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#11",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.679476,
+              "vector_score": 0.6795,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "本地模型选型与显存估算.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1.125",
+            "8192"
+          ],
+          "keywords_matched": [
+            "1.125",
+            "8192"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "本地模型选型与显存估算.md#8",
+              "source": "本地模型选型与显存估算.md",
+              "score": 24.933032,
+              "vector_score": null,
+              "bm25_score": 24.933
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#7",
+              "source": "本地模型选型与显存估算.md",
+              "score": 24.36475,
+              "vector_score": null,
+              "bm25_score": 24.3647
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#6",
+              "source": "本地模型选型与显存估算.md",
+              "score": 23.96354,
+              "vector_score": null,
+              "bm25_score": 23.9635
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#9",
+              "source": "本地模型选型与显存估算.md",
+              "score": 21.062265,
+              "vector_score": null,
+              "bm25_score": 21.0623
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "本地模型选型与显存估算.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1.125",
+            "8192"
+          ],
+          "keywords_matched": [
+            "1.125",
+            "8192"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "本地模型选型与显存估算.md#8",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.032787,
+              "vector_score": 0.7227,
+              "bm25_score": 24.933
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#7",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.032258,
+              "vector_score": 0.7135,
+              "bm25_score": 24.3647
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#9",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.031498,
+              "vector_score": 0.6827,
+              "bm25_score": 21.0623
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#6",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.031258,
+              "vector_score": 0.639,
+              "bm25_score": 23.9635
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "query": "夜间时段 机时 折算 超额 单价",
+      "expect_sources": [
+        "实验室服务器使用规范.docx"
+      ],
+      "keywords": [
+        "22:00",
+        "50%"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "实验室服务器使用规范.docx",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "22:00",
+            "50%"
+          ],
+          "keywords_matched": [
+            "22:00",
+            "50%"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "实验室服务器使用规范.docx#7",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.687152,
+              "vector_score": 0.6872,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#3",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.683091,
+              "vector_score": 0.6831,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#6",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.566837,
+              "vector_score": 0.5668,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#2",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.541929,
+              "vector_score": 0.5419,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "实验室服务器使用规范.docx",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "22:00",
+            "50%"
+          ],
+          "keywords_matched": [
+            "22:00",
+            "50%"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "实验室服务器使用规范.docx#7",
+              "source": "实验室服务器使用规范.docx",
+              "score": 20.276626,
+              "vector_score": null,
+              "bm25_score": 20.2766
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#3",
+              "source": "实验室服务器使用规范.docx",
+              "score": 18.839928,
+              "vector_score": null,
+              "bm25_score": 18.8399
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#6",
+              "source": "实验室服务器使用规范.docx",
+              "score": 13.258136,
+              "vector_score": null,
+              "bm25_score": 13.2581
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#2",
+              "source": "实验室服务器使用规范.docx",
+              "score": 9.338997,
+              "vector_score": null,
+              "bm25_score": 9.339
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "实验室服务器使用规范.docx",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "22:00",
+            "50%"
+          ],
+          "keywords_matched": [
+            "22:00",
+            "50%"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "实验室服务器使用规范.docx#7",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.032787,
+              "vector_score": 0.6872,
+              "bm25_score": 20.2766
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#3",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.032258,
+              "vector_score": 0.6831,
+              "bm25_score": 18.8399
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#6",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.031746,
+              "vector_score": 0.5668,
+              "bm25_score": 13.2581
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#2",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.03125,
+              "vector_score": 0.5419,
+              "bm25_score": 9.339
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "query": "RRF 融合公式 k 取多少",
+      "expect_sources": [
+        "RAG与向量检索笔记.md"
+      ],
+      "keywords": [
+        "1 / (k + rank",
+        "60"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "RAG与向量检索笔记.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1 / (k + rank",
+            "60"
+          ],
+          "keywords_matched": [
+            "1 / (k + rank",
+            "60"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "RAG与向量检索笔记.md#7",
+              "source": "RAG与向量检索笔记.md",
+              "score": 0.569846,
+              "vector_score": 0.5698,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "RAG与向量检索笔记.md#6",
+              "source": "RAG与向量检索笔记.md",
+              "score": 0.478595,
+              "vector_score": 0.4786,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#2",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.456673,
+              "vector_score": 0.4567,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "Transformer原理笔记.md#5",
+              "source": "Transformer原理笔记.md",
+              "score": 0.442565,
+              "vector_score": 0.4426,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "RAG与向量检索笔记.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1 / (k + rank",
+            "60"
+          ],
+          "keywords_matched": [
+            "1 / (k + rank",
+            "60"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "RAG与向量检索笔记.md#6",
+              "source": "RAG与向量检索笔记.md",
+              "score": 10.701726,
+              "vector_score": null,
+              "bm25_score": 10.7017
+            },
+            {
+              "chunk_id": "RAG与向量检索笔记.md#7",
+              "source": "RAG与向量检索笔记.md",
+              "score": 9.349902,
+              "vector_score": null,
+              "bm25_score": 9.3499
+            },
+            {
+              "chunk_id": "课程作业说明.md#6",
+              "source": "课程作业说明.md",
+              "score": 7.210778,
+              "vector_score": null,
+              "bm25_score": 7.2108
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#3",
+              "source": "课程补充通知.pdf",
+              "score": 5.898513,
+              "vector_score": null,
+              "bm25_score": 5.8985
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "RAG与向量检索笔记.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1 / (k + rank",
+            "60"
+          ],
+          "keywords_matched": [
+            "1 / (k + rank",
+            "60"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "RAG与向量检索笔记.md#6",
+              "source": "RAG与向量检索笔记.md",
+              "score": 0.032522,
+              "vector_score": 0.4786,
+              "bm25_score": 10.7017
+            },
+            {
+              "chunk_id": "RAG与向量检索笔记.md#7",
+              "source": "RAG与向量检索笔记.md",
+              "score": 0.032522,
+              "vector_score": 0.5698,
+              "bm25_score": 9.3499
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#2",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.031025,
+              "vector_score": 0.4567,
+              "bm25_score": 3.6216
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#5",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.03031,
+              "vector_score": 0.4336,
+              "bm25_score": 4.2921
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "query": "Ollama 版本号 服务端口 日志路径",
+      "expect_sources": [
+        "Ollama本地部署手册.md"
+      ],
+      "keywords": [
+        "0.40.25",
+        "11434"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "Ollama本地部署手册.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "0.40.25",
+            "11434"
+          ],
+          "keywords_matched": [
+            "0.40.25",
+            "11434"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Ollama本地部署手册.md#3",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.667046,
+              "vector_score": 0.667,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#1",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.623398,
+              "vector_score": 0.6234,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#2",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.597698,
+              "vector_score": 0.5977,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#10",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.596247,
+              "vector_score": 0.5962,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "Ollama本地部署手册.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "0.40.25",
+            "11434"
+          ],
+          "keywords_matched": [
+            "0.40.25",
+            "11434"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Ollama本地部署手册.md#2",
+              "source": "Ollama本地部署手册.md",
+              "score": 11.611889,
+              "vector_score": null,
+              "bm25_score": 11.6119
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#6",
+              "source": "实验室服务器使用规范.docx",
+              "score": 8.746573,
+              "vector_score": null,
+              "bm25_score": 8.7466
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#11",
+              "source": "Ollama本地部署手册.md",
+              "score": 7.593125,
+              "vector_score": null,
+              "bm25_score": 7.5931
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#1",
+              "source": "实验室服务器使用规范.docx",
+              "score": 6.581808,
+              "vector_score": null,
+              "bm25_score": 6.5818
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "Ollama本地部署手册.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "0.40.25",
+            "11434"
+          ],
+          "keywords_matched": [
+            "0.40.25",
+            "11434"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Ollama本地部署手册.md#2",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.032266,
+              "vector_score": 0.5977,
+              "bm25_score": 11.6119
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#3",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.031545,
+              "vector_score": 0.667,
+              "bm25_score": 6.0082
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#1",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.030214,
+              "vector_score": 0.6234,
+              "bm25_score": 4.1747
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#4",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.029877,
+              "vector_score": 0.5716,
+              "bm25_score": 5.0267
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "query": "实验报告正文 字数 截图 对比实验要求",
+      "expect_sources": [
+        "课程补充通知.pdf"
+      ],
+      "keywords": [
+        "1500",
+        "3000"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "课程补充通知.pdf",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1500",
+            "3000"
+          ],
+          "keywords_matched": [
+            "1500",
+            "3000"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "课程补充通知.pdf#1",
+              "source": "课程补充通知.pdf",
+              "score": 0.601655,
+              "vector_score": 0.6017,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#3",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.572969,
+              "vector_score": 0.573,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "课程作业说明.md#5",
+              "source": "课程作业说明.md",
+              "score": 0.566422,
+              "vector_score": 0.5664,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#4",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.56088,
+              "vector_score": 0.5609,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "课程补充通知.pdf",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1500",
+            "3000"
+          ],
+          "keywords_matched": [
+            "1500",
+            "3000"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "课程补充通知.pdf#1",
+              "source": "课程补充通知.pdf",
+              "score": 20.010876,
+              "vector_score": null,
+              "bm25_score": 20.0109
+            },
+            {
+              "chunk_id": "课程作业说明.md#5",
+              "source": "课程作业说明.md",
+              "score": 14.946582,
+              "vector_score": null,
+              "bm25_score": 14.9466
+            },
+            {
+              "chunk_id": "课程作业说明.md#3",
+              "source": "课程作业说明.md",
+              "score": 9.145433,
+              "vector_score": null,
+              "bm25_score": 9.1454
+            },
+            {
+              "chunk_id": "课程补充通知.pdf#4",
+              "source": "课程补充通知.pdf",
+              "score": 6.872567,
+              "vector_score": null,
+              "bm25_score": 6.8726
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "课程补充通知.pdf",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1500",
+            "3000"
+          ],
+          "keywords_matched": [
+            "1500",
+            "3000"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "课程补充通知.pdf#1",
+              "source": "课程补充通知.pdf",
+              "score": 0.032787,
+              "vector_score": 0.6017,
+              "bm25_score": 20.0109
+            },
+            {
+              "chunk_id": "课程作业说明.md#5",
+              "source": "课程作业说明.md",
+              "score": 0.032002,
+              "vector_score": 0.5664,
+              "bm25_score": 14.9466
+            },
+            {
+              "chunk_id": "课程作业说明.md#3",
+              "source": "课程作业说明.md",
+              "score": 0.031258,
+              "vector_score": 0.5493,
+              "bm25_score": 9.1454
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#3",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.030835,
+              "vector_score": 0.573,
+              "bm25_score": 2.7648
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "query": "Transformer base 注意力头数 隐藏维度 d_ff",
+      "expect_sources": [
+        "Transformer原理笔记.md"
+      ],
+      "keywords": [
+        "512",
+        "2048"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "Transformer原理笔记.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "512",
+            "2048"
+          ],
+          "keywords_matched": [
+            "512"
+          ],
+          "keyword_coverage": 0.5,
+          "hits": [
+            {
+              "chunk_id": "Transformer原理笔记.md#6",
+              "source": "Transformer原理笔记.md",
+              "score": 0.689564,
+              "vector_score": 0.6896,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "Transformer原理笔记.md#4",
+              "source": "Transformer原理笔记.md",
+              "score": 0.664786,
+              "vector_score": 0.6648,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "Transformer原理笔记.md#1",
+              "source": "Transformer原理笔记.md",
+              "score": 0.648142,
+              "vector_score": 0.6481,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "Transformer原理笔记.md#5",
+              "source": "Transformer原理笔记.md",
+              "score": 0.640044,
+              "vector_score": 0.64,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "Transformer原理笔记.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "512",
+            "2048"
+          ],
+          "keywords_matched": [
+            "512",
+            "2048"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Transformer原理笔记.md#9",
+              "source": "Transformer原理笔记.md",
+              "score": 25.44264,
+              "vector_score": null,
+              "bm25_score": 25.4426
+            },
+            {
+              "chunk_id": "Transformer原理笔记.md#2",
+              "source": "Transformer原理笔记.md",
+              "score": 21.986882,
+              "vector_score": null,
+              "bm25_score": 21.9869
+            },
+            {
+              "chunk_id": "Transformer原理笔记.md#4",
+              "source": "Transformer原理笔记.md",
+              "score": 10.973433,
+              "vector_score": null,
+              "bm25_score": 10.9734
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#5",
+              "source": "本地模型选型与显存估算.md",
+              "score": 10.191742,
+              "vector_score": null,
+              "bm25_score": 10.1917
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "Transformer原理笔记.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "512",
+            "2048"
+          ],
+          "keywords_matched": [
+            "512",
+            "2048"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Transformer原理笔记.md#4",
+              "source": "Transformer原理笔记.md",
+              "score": 0.032002,
+              "vector_score": 0.6648,
+              "bm25_score": 10.9734
+            },
+            {
+              "chunk_id": "Transformer原理笔记.md#6",
+              "source": "Transformer原理笔记.md",
+              "score": 0.031778,
+              "vector_score": 0.6896,
+              "bm25_score": 9.1411
+            },
+            {
+              "chunk_id": "Transformer原理笔记.md#2",
+              "source": "Transformer原理笔记.md",
+              "score": 0.031514,
+              "vector_score": 0.6166,
+              "bm25_score": 21.9869
+            },
+            {
+              "chunk_id": "Transformer原理笔记.md#9",
+              "source": "Transformer原理笔记.md",
+              "score": 0.031319,
+              "vector_score": 0.5872,
+              "bm25_score": 25.4426
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "query": "GPU0 不能占用 GPU1 40GB",
+      "expect_sources": [
+        "实验室服务器使用规范.docx",
+        "Ollama本地部署手册.md"
+      ],
+      "keywords": [
+        "GPU0",
+        "GPU1"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "Ollama本地部署手册.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "GPU0",
+            "GPU1"
+          ],
+          "keywords_matched": [
+            "GPU0",
+            "GPU1"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Ollama本地部署手册.md#2",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.643682,
+              "vector_score": 0.6437,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#2",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.641142,
+              "vector_score": 0.6411,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#1",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.608202,
+              "vector_score": 0.6082,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#6",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.597997,
+              "vector_score": 0.598,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "Ollama本地部署手册.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "GPU0",
+            "GPU1"
+          ],
+          "keywords_matched": [
+            "GPU0",
+            "GPU1"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Ollama本地部署手册.md#1",
+              "source": "Ollama本地部署手册.md",
+              "score": 12.508025,
+              "vector_score": null,
+              "bm25_score": 12.508
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#1",
+              "source": "实验室服务器使用规范.docx",
+              "score": 11.649586,
+              "vector_score": null,
+              "bm25_score": 11.6496
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#6",
+              "source": "实验室服务器使用规范.docx",
+              "score": 4.824893,
+              "vector_score": null,
+              "bm25_score": 4.8249
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#2",
+              "source": "Ollama本地部署手册.md",
+              "score": 4.589748,
+              "vector_score": null,
+              "bm25_score": 4.5897
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "Ollama本地部署手册.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "GPU0",
+            "GPU1"
+          ],
+          "keywords_matched": [
+            "GPU0",
+            "GPU1"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Ollama本地部署手册.md#2",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.032018,
+              "vector_score": 0.6437,
+              "bm25_score": 4.5897
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#1",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.032002,
+              "vector_score": 0.6082,
+              "bm25_score": 11.6496
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#6",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.031498,
+              "vector_score": 0.598,
+              "bm25_score": 4.8249
+            },
+            {
+              "chunk_id": "实验室服务器使用规范.docx#2",
+              "source": "实验室服务器使用规范.docx",
+              "score": 0.031281,
+              "vector_score": 0.6411,
+              "bm25_score": 2.8545
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "query": "bge-m3 向量维度 与 nomic-embed-text 回退",
+      "expect_sources": [
+        "Ollama本地部署手册.md",
+        "RAG与向量检索笔记.md"
+      ],
+      "keywords": [
+        "1024",
+        "768"
+      ],
+      "results": {
+        "vector": {
+          "top1_source": "Ollama本地部署手册.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1024",
+            "768"
+          ],
+          "keywords_matched": [
+            "1024",
+            "768"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Ollama本地部署手册.md#8",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.661842,
+              "vector_score": 0.6618,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#5",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.643604,
+              "vector_score": 0.6436,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "RAG与向量检索笔记.md#3",
+              "source": "RAG与向量检索笔记.md",
+              "score": 0.622275,
+              "vector_score": 0.6223,
+              "bm25_score": null
+            },
+            {
+              "chunk_id": "本地模型选型与显存估算.md#4",
+              "source": "本地模型选型与显存估算.md",
+              "score": 0.602541,
+              "vector_score": 0.6025,
+              "bm25_score": null
+            }
+          ]
+        },
+        "bm25": {
+          "top1_source": "Ollama本地部署手册.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1024",
+            "768"
+          ],
+          "keywords_matched": [
+            "1024",
+            "768"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Ollama本地部署手册.md#5",
+              "source": "Ollama本地部署手册.md",
+              "score": 15.225006,
+              "vector_score": null,
+              "bm25_score": 15.225
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#4",
+              "source": "Ollama本地部署手册.md",
+              "score": 9.375356,
+              "vector_score": null,
+              "bm25_score": 9.3754
+            },
+            {
+              "chunk_id": "RAG与向量检索笔记.md#3",
+              "source": "RAG与向量检索笔记.md",
+              "score": 8.34296,
+              "vector_score": null,
+              "bm25_score": 8.343
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#8",
+              "source": "Ollama本地部署手册.md",
+              "score": 7.837494,
+              "vector_score": null,
+              "bm25_score": 7.8375
+            }
+          ]
+        },
+        "hybrid": {
+          "top1_source": "Ollama本地部署手册.md",
+          "top1_correct": true,
+          "first_expected_rank": 1,
+          "hit@4": true,
+          "mrr": 1.0,
+          "keywords_expected": [
+            "1024",
+            "768"
+          ],
+          "keywords_matched": [
+            "1024",
+            "768"
+          ],
+          "keyword_coverage": 1.0,
+          "hits": [
+            {
+              "chunk_id": "Ollama本地部署手册.md#5",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.032522,
+              "vector_score": 0.6436,
+              "bm25_score": 15.225
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#8",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.032018,
+              "vector_score": 0.6618,
+              "bm25_score": 7.8375
+            },
+            {
+              "chunk_id": "RAG与向量检索笔记.md#3",
+              "source": "RAG与向量检索笔记.md",
+              "score": 0.031746,
+              "vector_score": 0.6223,
+              "bm25_score": 8.343
+            },
+            {
+              "chunk_id": "Ollama本地部署手册.md#4",
+              "source": "Ollama本地部署手册.md",
+              "score": 0.031054,
+              "vector_score": 0.5399,
+              "bm25_score": 9.3754
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

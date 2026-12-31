@@ -1,0 +1,13 @@
+source: A man is riding a horse on the beach.
+translation: ein mann reitet auf einem pferd am strand .
+encoder self-attn selected: layer 3 head 5, entropy=0.4632, max weight=0.9927
+decoder cross-attn last layer: entropy=2.4849 (uniform=2.4849), max=0.0836, 1/Ls=0.0833
+encoder mean pairwise cosine by layer:
+   input: 0.0169
+      L1: 0.2054
+      L2: 0.5676
+      L3: 0.9569
+      L4: 0.9985
+      L5: 0.9999
+      L6: 1.0000
+   final: 1.0000

@@ -1,0 +1,33 @@
+[model] {"capabilities": ["completion", "vision", "tools", "thinking"], "details": {"parent_model": "dhiltgen/qwen3-vl:8b-thinking-q4_K_M-llamacpp", "format": "gguf", "family": "qwen3vl", "families": ["qwen3vl", "clip"], "parameter_size": "8.2B", "quantization_level": "Q4_K_M", "runner": "llamacpp"}, "parameters": "top_k                          20\ntop_p                          0.95\ntemperature                    1", "modified_at": "2026-12-21T20:21:37.286364804+08:00"}
+
+[1/7] T1_ocr_coffee - OCR 文字提取：校园咖啡店收据 ...
+  turn1: wall=9.709s total=9.709s ttft=1.132s tps=125.3 prompt_tok=1145 gen_tok=1075 think_chars=1224 content_chars=464
+  content head: ### 校园咖啡店   **消费收据 · RECEIPT**    - 单号：NO.20261221-0387   - 日期：2026-12-21 14:35   - 收银员：王小明    | 商品             | 数量 | 单价   | 金额   | |------------------|------|--------|--------| |
+
+[2/7] T2_ocr_fruit - OCR 文字提取：鲜果时光水果店小票 ...
+  turn1: wall=11.422s total=11.422s ttft=0.996s tps=124.5 prompt_tok=1145 gen_tok=1298 think_chars=1620 content_chars=474
+  content head: 鲜果时光   水果店销售小票 · SALES SLIP    单号：NO.20261221-0152   日期：2026-12-21 16:20   会员卡号：8812 3456 7890    | 商品       | 数量(kg) | 单价(元/kg) | 金额(元) | |------------|----------|-------------|--
+
+[3/7] T3_scene_description - 图像描述：抽象蓝色 3D 壁纸场景 ...
+  turn1: wall=9.144s total=9.143s ttft=1.02s tps=124.8 prompt_tok=1151 gen_tok=1014 think_chars=660 content_chars=885
+  content head: 这张图片的详细描述如下：    ### 主体   图片的**主体是抽象的蓝色流体结构**，由多层流畅、连续的曲线组成，形态类似液态物质或柔软布料的褶皱，呈现出立体的层次感。这些曲线相互缠绕、堆叠，形成类似螺旋或波浪的动态造型，表面带有细腻的光影变化（高光处明亮，阴影处偏深），强化了材质的柔软与流动感。    ### 场景/背景   背景为**浅蓝色的渐变色调
+
+[4/7] T4_chart_understanding - 图表解读：星辰科技 2021–2025 年营业收入与同比增长率 ...
+  turn1: wall=11.724s total=11.723s ttft=0.455s tps=124.6 prompt_tok=1159 gen_tok=1404 think_chars=1612 content_chars=344
+  content head: 标题：星辰科技 2021–2025 年营业收入与同比增长率   横轴：年份（2021–2025年）   纵轴：左侧为营业收入（单位：亿元），右侧为同比增长率（单位：%）    各年份数据：   - 2021年：营业收入12亿元，同比增长率未在图中明确标注（红色线无数据点）   - 2022年：营业收入15亿元，同比增长率25.0%   - 2023年：营业收
+
+[5/7] T5_multi_image_compare - 多图对比：两张小票的异同 ...
+  turn1: wall=10.589s total=10.588s ttft=1.225s tps=121.4 prompt_tok=2200 gen_tok=1137 think_chars=682 content_chars=978
+  content head: ### 一、两张图片信息分别说明   #### 第一张（校园咖啡店消费收据）   - **店铺**：校园咖啡店   - **单号**：NO.20261221-0387   - **日期**：2026-12-21 14:35   - **合计金额**：¥86.00   - **支付方式**：微信支付    #### 第二张（鲜果时光水果店销售小票）   - *
+
+[6/7] T6_multi_turn - 多轮图文追问：识别小票后基于历史图片追问 ...
+  turn1: wall=7.212s total=7.212s ttft=0.453s tps=125.5 prompt_tok=1120 gen_tok=848 think_chars=883 content_chars=314
+  turn2: wall=2.554s total=2.554s ttft=0.891s tps=123.3 prompt_tok=2406 gen_tok=205 think_chars=180 content_chars=123
+  turn3: wall=3.148s total=3.148s ttft=0.922s tps=119.9 prompt_tok=3563 gen_tok=267 think_chars=180 content_chars=177
+  content head: 根据图片中“金额”列的商品数据：   - 美式咖啡（中杯）：¥36.00   - 抹茶拿铁：¥28.00   - 芝士蛋糕：¥22.00    计算总和：   ¥36.00 + ¥28.00 + ¥22.00 = ¥86.00    小票上“合计 Total”显示的金额为 ¥86.00，因此 **所有商品金额相加等于小票上的合计 Total 金额**。
+
+[7/7] T7_thinking_mode - 思考模式（think=True）：收据关键信息提取 ...
+  turn1: wall=4.515s total=4.515s ttft=0.498s tps=125.5 prompt_tok=1132 gen_tok=504 think_chars=407 content_chars=357
+  content head: ### 店铺名称   **校园咖啡店**   - 信息来源位置：图片顶部标题区域（“校园咖啡店”为大字号标题，下方标注“消费收据·RECEIPT”）。    ### 单号   **NO.20261221-0387**   - 信息来源位置：图片中“单号：”后的内容（位于“日期：”上方的行内）。    ### 日期   **2026-12-21 14:35**
+
+[done] results/raw_results.json, results/test_outputs.md, results/model_info.json

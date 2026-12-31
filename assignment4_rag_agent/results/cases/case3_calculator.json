@@ -1,0 +1,170 @@
+{
+  "question": "按实验室服务器使用规范，某同学本周白天使用 GPU1 共 22 机时，周六 22:30 至次日 04:30 又连续使用了 6 小时，折算后本周总机时是多少？超出每周免费配额的部分需要支付多少费用？",
+  "answer": "本周总机时为 25 机时 [来源: 实验室服务器使用规范.docx#3]。免费配额为 24 机时 [来源: 实验室服务器使用规范.docx#2]，超出部分为 25 − 24 = 1 机时，需支付费用为 1 × 4 = 4 元 [来源: 实验室服务器使用规范.docx#2]。",
+  "steps": [
+    {
+      "index": 1,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "第 1 轮：模型决定调用 1 个工具 → search_documents",
+      "elapsed": 0.609,
+      "args": {
+        "tools": [
+          "search_documents"
+        ]
+      },
+      "round": 1
+    },
+    {
+      "index": 2,
+      "type": "tool_call",
+      "label": "🔧 工具调用",
+      "summary": "search_documents({\"query\": \"实验室服务器使用规范 总机时 折算 机时费用\"})",
+      "elapsed": 0.0,
+      "tool": "search_documents",
+      "args": {
+        "query": "实验室服务器使用规范 总机时 折算 机时费用"
+      },
+      "round": 1
+    },
+    {
+      "index": 3,
+      "type": "observation",
+      "label": "👀 观察",
+      "summary": "检索（hybrid）命中 4 个片段：实验室服务器使用规范.docx#3(0.0325)、实验室服务器使用规范.docx#4(0.0320)、实验室服务器使用规范.docx#1(0.0315)、实验室服务器使用规范.docx#2(0.0304)",
+      "elapsed": 0.038,
+      "tool": "search_documents",
+      "round": 1,
+      "detail": "{\"ok\": true, \"query\": \"实验室服务器使用规范 总机时 折算 机时费用\", \"mode\": \"hybrid\", \"top_k\": 4, \"count\": 4, \"hits\": [{\"chunk_id\": \"实验室服务器使用规范.docx#3\", \"source\": \"实验室服务器使用规范.docx\", \"title\": \"实验室服务器使用规范\", \"heading\": \"\", \"score\": 0.032522, \"mode\": \"hybrid\", \"vector_score\": 0.7304, \"bm25_score\": 18.4114, \"text\": \"单月超额费用累计达到 200 元时，将被暂停使用，需提交书面说明并经导师确认后方可恢复。\\n3. 夜间优惠：每日 22:00 至次日 08:00 期间使用的机时按 50% 折算，即实际运行 1 小时只计 0.5 机时，跨时段任务按分钟分段分别计入白天与夜间。\\n4. 计费示例：某同学本周在白天时段使用 GPU1 共 16 机时，周三 22:00 至周四 02:00 连续使用 4 小时，折算为 4 × 0.5 = 2 机时，本周合计 18 机时，未超出 24 机时免费配额，无需付费。若某周折算后合计 27 机时，则超出 27 − 24 = 3 机时，需支付 3 × 4 = 12 元。\\n三、机时统计与使用报表\\n1. 每位同学须在每周五 18:00 前在学习通“服务器使用报表”板块提交不超过 200 字的使用摘要，说明本周任务、使用时段与结果；连续两周未提交者暂停机时 3 天。\"}, {\"chunk_id\": \"实验室服务器使用规范.docx#4\", \"source\": \"实验室服务器使用规范.docx\", \"title\": \"实验室服务器使用规范\", \"heading\": \"\", \"score\": 0.032002, \"mode\": \"hybrid\", \"vector_score\": 0.6227, \"bm25_score\": 11.937, \"text\": \"位同学须在每周五 18:00 前在学习通“服务器使用报表”板块提交不超过 200 字的使用摘要，说明本周任务、使用时段与结果；连续两周未提交者暂停机时 3 天。\\n2. 严禁空占 GPU：没有实际计算任务却让进程占用显存超过 30 分钟，视为空占。首次发现给予警告，累计两次暂停机时 7 天。\\n3. 推理服务应通过 tmux 后台运行并独占会话（作业2 使用 a2、作业3 使用 a3、作业4 使用 a4），不得操作他人的 tmux 会话；Ollama 由管理员统一维护，任何人不得停止或重启。\\n四、数据存放与磁盘规范\\n1. 所有数据、虚拟环境、日志均放在 /data/deeplearning_hw/ 下：项目目录为 /dat"
+    },
+    {
+      "index": 4,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "第 2 轮：模型决定调用 1 个工具 → calculator",
+      "elapsed": 0.585,
+      "args": {
+        "tools": [
+          "calculator"
+        ]
+      },
+      "round": 2
+    },
+    {
+      "index": 5,
+      "type": "tool_call",
+      "label": "🔧 工具调用",
+      "summary": "calculator({\"expression\": \"22 + (6 * 0.5)\"})",
+      "elapsed": 0.0,
+      "tool": "calculator",
+      "args": {
+        "expression": "22 + (6 * 0.5)"
+      },
+      "round": 2
+    },
+    {
+      "index": 6,
+      "type": "observation",
+      "label": "👀 观察",
+      "summary": "22 + (6 * 0.5) = 25",
+      "elapsed": 0.001,
+      "tool": "calculator",
+      "round": 2,
+      "detail": "{\"ok\": true, \"expression\": \"22 + (6 * 0.5)\", \"normalized\": \"22 + (6 * 0.5)\", \"result\": 25, \"display\": \"25\"}"
+    },
+    {
+      "index": 7,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "第 3 轮：已有足够信息，不再调用工具，生成最终答案",
+      "elapsed": 0.863,
+      "round": 3
+    },
+    {
+      "index": 8,
+      "type": "final",
+      "label": "✅ 最终答案",
+      "summary": "生成最终答案（137 字符）",
+      "elapsed": 0.0,
+      "round": 3
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "实验室服务器使用规范.docx#3",
+      "source": "实验室服务器使用规范.docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "score": 0.032522,
+      "vector_score": 0.7304,
+      "bm25_score": 18.4114,
+      "text": "单月超额费用累计达到 200 元时，将被暂停使用，需提交书面说明并经导师确认后方可恢复。\n3. 夜间优惠：每日 22:00 至次日 08:00 期间使用的机时按 50% 折算，即实际运行 1 小时只计 0.5 机时，跨时段任务按分钟分段分别计入白天与夜间。\n4. 计费示例：某同学本周在白天时段使用 GPU1 共 16 机时，周三 22:00 至周四 02:00 连续使用 4 小时，折算为 4 × 0.5 = 2 机时，本周合计 18 机时，未超出 24 机时免费配额，无需付费。若某周折算后合计 27 机时，则超出 27 − 24 = 3 机时，需支付 3 × 4 = 12 元。\n三、机时统计与使用报表\n1. 每位同学须在每周五 18:00 前在学习通“服务器使用报表”板块提交不超过 200 字的使用摘要，说明本周任务、使用时段与结果；连续两周未提交者暂停机时 3 天。",
+      "origin": "search_documents"
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#4",
+      "source": "实验室服务器使用规范.docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "score": 0.032002,
+      "vector_score": 0.6227,
+      "bm25_score": 11.937,
+      "text": "位同学须在每周五 18:00 前在学习通“服务器使用报表”板块提交不超过 200 字的使用摘要，说明本周任务、使用时段与结果；连续两周未提交者暂停机时 3 天。\n2. 严禁空占 GPU：没有实际计算任务却让进程占用显存超过 30 分钟，视为空占。首次发现给予警告，累计两次暂停机时 7 天。\n3. 推理服务应通过 tmux 后台运行并独占会话（作业2 使用 a2、作业3 使用 a3、作业4 使用 a4），不得操作他人的 tmux 会话；Ollama 由管理员统一维护，任何人不得停止或重启。\n四、数据存放与磁盘规范\n1. 所有数据、虚拟环境、日志均放在 /data/deeplearning_hw/ 下：项目目录为 /data/deeplearning_hw/projects/，模型目录为 /data/deeplearning_hw/ollama_models，日志目录为 /data/deeplearning_hw/logs。",
+      "origin": "search_documents"
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#1",
+      "source": "实验室服务器使用规范.docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "score": 0.031545,
+      "vector_score": 0.6053,
+      "bm25_score": 19.6237,
+      "text": "实验室 GPU 服务器使用规范\n课程组 · 2026 年修订版 · 适用于作业2、作业3、作业4 及课程内其他上机任务\n一、适用范围与账号管理\n本规范适用于深度学习上机课程共享推理服务器（主机名 ubuntu-Super-Server，内网地址 10.40.13.232，登录用户 ubuntu）。\n服务器配备 2 块 NVIDIA A100 40GB 显卡，其中 GPU0 由管理员保留并运行其他任务，任何同学不得占用、干扰 GPU0；GPU1（A100-PCIE-40GB）供课程作业共享使用，Ollama 服务固定绑定在 GPU1 上，端口 11434。",
+      "origin": "search_documents"
+    },
+    {
+      "chunk_id": "实验室服务器使用规范.docx#2",
+      "source": "实验室服务器使用规范.docx",
+      "title": "实验室服务器使用规范",
+      "heading": "",
+      "score": 0.030366,
+      "vector_score": 0.6216,
+      "bm25_score": 8.9361,
+      "text": "GPU1（A100-PCIE-40GB）供课程作业共享使用，Ollama 服务固定绑定在 GPU1 上，端口 11434。\n每位同学使用本人学号对应的账号登录，禁止转借账号或多人共用同一账号。所有课程作业项目统一放在 /data/deeplearning_hw/projects/ 下，作业4 的目录为 /data/deeplearning_hw/projects/assignment4_rag_agent。\n二、机时配额与计费规则\n1. 免费配额：每人每周享有 24 GPU 小时的免费机时，配额在每周一 10:00 重置。\n2. 超额计费：超出每周免费配额的部分，按 4 元 / GPU·小时的单价从导师项目经费中扣除；单月超额费用累计达到 200 元时，将被暂停使用，需提交书面说明并经导师确认后方可恢复。",
+      "origin": "search_documents"
+    }
+  ],
+  "stats": {
+    "model": "qwen3:8b",
+    "rag_enabled": true,
+    "retrieval_mode": "hybrid",
+    "top_k": 4,
+    "max_steps": 6,
+    "llm_calls": 3,
+    "tool_calls": 2,
+    "retrieval_tool_calls": 1,
+    "retrieval_hits": 4,
+    "fallback_used": false,
+    "prompt_tokens": 6835,
+    "completion_tokens": 161,
+    "eval_duration_ns": 1264991999,
+    "tokens_per_second": 127.27,
+    "steps_count": 8,
+    "citation_check": {
+      "cited": [
+        "实验室服务器使用规范.docx#3",
+        "实验室服务器使用规范.docx#2"
+      ],
+      "unmatched": [],
+      "count": 2,
+      "all_grounded": true
+    },
+    "elapsed": 2.097
+  },
+  "final": true,
+  "status": "done",
+  "model": "qwen3:8b",
+  "mode": "hybrid",
+  "rag_enabled": true
+}

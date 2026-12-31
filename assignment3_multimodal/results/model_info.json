@@ -1,0 +1,66 @@
+{
+  "time": "2026-12-21 21:15:44",
+  "host": "http://127.0.0.1:11434",
+  "model": "qwen3-vl:8b",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.12.9",
+  "ollama_version": "0.40.25",
+  "tags": [
+    {
+      "name": "qwen3-vl:8b",
+      "size_gb": 6.19
+    },
+    {
+      "name": "deepseek-r1:14b",
+      "size_gb": 8.99
+    },
+    {
+      "name": "qwen3:8b",
+      "size_gb": 5.23
+    },
+    {
+      "name": "bge-m3:latest",
+      "size_gb": 1.16
+    },
+    {
+      "name": "nomic-embed-text:latest",
+      "size_gb": 0.27
+    }
+  ],
+  "show": {
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "details": {
+      "parent_model": "dhiltgen/qwen3-vl:8b-thinking-q4_K_M-llamacpp",
+      "format": "gguf",
+      "family": "qwen3vl",
+      "families": [
+        "qwen3vl",
+        "clip"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "runner": "llamacpp"
+    },
+    "parameters": "top_k                          20\ntop_p                          0.95\ntemperature                    1",
+    "modified_at": "2026-12-21T20:21:37.286364804+08:00"
+  },
+  "ps": [
+    {
+      "name": "qwen3-vl:8b",
+      "size_gb": 6.74,
+      "size_vram_gb": 6.74,
+      "context_length": 8192
+    },
+    {
+      "name": "bge-m3:latest",
+      "size_gb": 0.66,
+      "size_vram_gb": 0.66,
+      "context_length": 8192
+    }
+  ]
+}

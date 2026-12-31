@@ -1,0 +1,20 @@
+== tags ==
+  qwen3:8b 5.225 GB 8.2B Q4_K_M
+  bge-m3:latest 1.158 GB 566.70M F16
+  nomic-embed-text:latest 0.274 GB 137M F16
+
+== probe 1: simple question + tools + think=false ==
+--- HTTP 200, elapsed=1.43s, think=False
+message keys: ['role', 'content', 'tool_calls']
+role: assistant
+content[:300]: ''
+tool_calls: [{"id": "call_3z1p6qo8", "function": {"index": 0, "name": "search_documents", "arguments": {"query": "作业4 占总评成绩的百分之多少"}}}]
+eval_count: 29 prompt_eval_count: 826 eval_duration_ms: 575.0 total_duration_ms: 1429.5
+
+== probe 2: feed a fake tool result and ask for final answer ==
+--- HTTP 200, elapsed=0.58s, think=False
+message keys: ['role', 'content']
+role: assistant
+content[:300]: '作业4占总评成绩的20% [来源: 课程作业说明.md#1]。'
+tool_calls: null
+eval_count: 23 prompt_eval_count: 977 eval_duration_ms: 452.6 total_duration_ms: 580.4

@@ -1,0 +1,6 @@
+# 作业1 复现 Transformer 所需依赖（只用 PyTorch，不依赖 transformers 库）
+torch>=2.0
+numpy>=1.24
+matplotlib>=3.7
+# 可选：用于交叉校验自实现的 BLEU（bleu.py）
+sacrebleu>=2.4

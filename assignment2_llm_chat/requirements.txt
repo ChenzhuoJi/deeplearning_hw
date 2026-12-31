@@ -1,0 +1,5 @@
+# 作业 2：本地部署大语言模型 + 聊天窗 依赖
+# 说明：服务器已使用 /data/deeplearning_hw/venv（gradio 6.34.0、requests 已安装），
+#       此文件仅用于在本机或新环境复现。
+requests>=2.31
+gradio>=6.0,<7.0

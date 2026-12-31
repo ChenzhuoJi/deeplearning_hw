@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 大文件模型权重（>100MB，GitHub 单文件限制；训练产物不入库）
+checkpoints/*
+*.pt
+*.pth
+*.ckpt
+
+# 环境与密钥
+.env
+.env.local
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 服务器 SSH 隧道临时文件
+*.pid

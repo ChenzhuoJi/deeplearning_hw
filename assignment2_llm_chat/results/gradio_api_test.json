@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-21 20:23:12",
+  "url": "http://127.0.0.1:7860/",
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "HTTP GET / 返回 200",
+        "ok": true,
+        "detail": "status=200, 0.056s",
+        "data": {}
+      },
+      {
+        "name": "Gradio API /chat 已暴露",
+        "ok": true,
+        "detail": "endpoints=['/chat']",
+        "data": {}
+      },
+      {
+        "name": "API /chat: qwen3:8b 第一轮流式对话",
+        "ok": true,
+        "detail": "0.90s | answer='你好，小明！很高兴认识你，知道你最喜欢 Python，我会记住这些信息。有什么问题可以随时问我哦！'… | 总耗时 365 ms 首 token 延迟 50 ms 生成速度 85.4 tokens/s 生成 tokens 27 prompt tokens 69 模型加载 2 ms 模型：qwen3:8b ｜ 服务端总耗时：0.36 s（其中 pr",
+        "data": {}
+      },
+      {
+        "name": "API /chat: qwen3:8b 多轮对话（State 上下文生效）",
+        "ok": true,
+        "detail": "0.19s | answer='你叫小明，最喜欢的编程语言是 Python。'…",
+        "data": {}
+      },
+      {
+        "name": "API /chat: qwen3:8b think=True 思考过程单独返回",
+        "ok": true,
+        "detail": "11.07s | thinking_len=851 | answer='1. **计算女生人数**：  \\n   45人 × 60% = 27人。  \\n\\n2. **计算男生人数**：  \\n   '…",
+        "data": {}
+      },
+      {
+        "name": "API /chat: deepseek-r1:14b 流式对话",
+        "ok": true,
+        "detail": "25.64s | thinking_len=880 | answer='**解答：**\\n\\n设鸡的数量为\\\\( x \\\\)只，兔子的数量为\\\\( y \\\\)只。\\n\\n根据题意，我们有以下两个方程：\\n\\n1.'…",
+        "data": {}
+      }
+    ]
+  },
+  "details": {
+    "qwen3_turn1": {
+      "answer": "你好，小明！很高兴认识你，知道你最喜欢 Python，我会记住这些信息。有什么问题可以随时问我哦！",
+      "stats_html": "<div class=\"a2-stats\"><div class=\"a2-stat\"><span class=\"a2-stat-label\">总耗时</span><span class=\"a2-stat-value\">365 ms</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">首 token 延迟</span><span class=\"a2-stat-value\">50 ms</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">生成速度</span><span class=\"a2-stat-value\">85.4 <small>tokens/s</small></span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">生成 tokens</span><span class=\"a2-stat-value\">27</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">prompt tokens</span><span class=\"a2-stat-value\">69</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">模型加载</span><span class=\"a2-stat-value\">2 ms</span></div><div class=\"a2-stats-note\">模型：qwen3:8b ｜ 服务端总耗时：0.36 s（其中 prompt 预填充 36 ms） ｜ 解码阶段：27 tokens / 0.32 s ｜ 正文 49 字 ｜ 结束原因：stop</div></div>",
+      "stats_text": "总耗时 365 ms 首 token 延迟 50 ms 生成速度 85.4 tokens/s 生成 tokens 27 prompt tokens 69 模型加载 2 ms 模型：qwen3:8b ｜ 服务端总耗时：0.36 s（其中 prompt 预填充 36 ms） ｜ 解码阶段：27 tokens / 0.32 s ｜ 正文 49 字 ｜ 结束原因：stop",
+      "elapsed_s": 0.9,
+      "n_messages": 2
+    },
+    "qwen3_turn2": {
+      "answer": "你叫小明，最喜欢的编程语言是 Python。",
+      "elapsed_s": 0.194
+    },
+    "qwen3_think": {
+      "answer": "1. **计算女生人数**：  \n   45人 × 60% = 27人。  \n\n2. **计算男生人数**：  \n   45人 - 27人 = 18人。  \n\n3. **求女生比男生多的人数**：  \n   27人 - 18人 = **9人**。  \n\n**答案**：女生比男生多 **9人**。",
+      "thinking_head": "好的，我现在要解决这个问题：一个班有45名学生，其中60%是女生，女生比男生多多少人？首先，我需要理清楚题目给出的信息和要求。题目说班上有45名学生，女生占60%，所以首先应该计算女生的人数，然后求出男生的人数，最后比较女生和男生的人数差。\n\n首先，女生人数是总人数的60%。总人数是45人，所以女生人数应该是45乘以60%。计算的时候，先把百分比转化为小数，60%等于0.6。所以女生人数就是45×0.6，等于27人。这里需要注意乘法运算是否正确，45乘以0.6确实等于27，对吗？是的，因为45×0.6等于45×6/10=270/10=27，所以女生有27人。\n\n接下来，男生的人数可以通过总人数减去女生人数得到。总人数是45人，女生是27人，所以男生人数就是45-27=18人。这里要确认一下，45减27确实是18，没错。\n\n现在，题目问的是女生比男生多多少人，也就是女生人数减去男生人数。女生",
+      "thinking_len": 851,
+      "stats_text": "总耗时 10.99 s 首 token 延迟 57 ms 生成速度 61.2 tokens/s 生成 tokens 670 prompt tokens 163 模型加载 2 ms 模型：qwen3:8b ｜ 服务端总耗时：10.99 s（其中 prompt 预填充 26 ms） ｜ 解码阶段：670 tokens / 10.95 s ｜ 思考过程 852 字 ｜ 正文 148 字 ｜ 结束原因：stop",
+      "elapsed_s": 11.072
+    },
+    "r1_math": {
+      "answer": "**解答：**\n\n设鸡的数量为\\( x \\)只，兔子的数量为\\( y \\)只。\n\n根据题意，我们有以下两个方程：\n\n1. 头的数量：\n   \\[\n   x + y = 35\n   \\]\n\n2. 脚的数量：\n   \\[\n   2x + 4y = 94\n   \\]\n\n**解方程步骤：**\n\n1. 从第一个方程中解出\\( x \\)：\n   \\[\n   x = 35 - y\n   \\]\n\n2. 将\\( x = 35 - y \\)代入第二个方程：\n   \\[\n   2(35 - y) + 4y = 94\n   \\]\n   展开计算：\n   \\[\n   70 - 2y + 4y = 94\n   \\]\n   \\[\n   70 + 2y = 94\n   \\]\n\n3. 解方程求\\( y \\)：\n   \\[\n   2y = 94 - 70\n   \\]\n   \\[\n   2y = 24\n   \\]\n   \\[\n   y = 12\n   \\]\n\n4. 将\\( y = 12 \\)代入\\( x = 35 - y \\)：\n   \\[\n   x = 35 - 12 = 23\n   \\]\n\n**结论：**\n鸡有23只，兔子有12只。",
+      "thinking_head": "嗯，今天老师布置了一道有趣的数学题，叫做“鸡兔同笼”问题。题目是这样的：笼子里有35个头，94只脚，问鸡和兔子各有多少只。一开始，我觉得这个问题有点难，但我决定一步一步地来思考。\n\n首先，我需要明确问题中的已知条件。题目中说，笼子里有35个头，这意味着鸡和兔子的总数是35只。因为每只动物都有一个头，无论是鸡还是兔子，所以头的总数等于动物的总数。\n\n接下来，脚的数量是94只。鸡有两只脚，兔子有四只脚。所以，脚的总数取决于鸡和兔子的数量。鸡的数量乘以2，加上兔子的数量乘以4，应该等于94。\n\n为了更清晰地解决这个问题，我觉得可以用代数的方法来建立方程。设鸡的数量为x，兔子的数量为y。根据头的数量，我可以写出第一个方程：x + y = 35。这是因为鸡和兔子的总数是35只。\n\n然后，根据脚的数量，我可以写出第二个方程：2x + 4y = 94。这是因为每只鸡有2只脚，每只兔子有4只脚，所以脚的总",
+      "thinking_len": 880,
+      "stats_text": "总耗时 25.55 s 首 token 延迟 371 ms 生成速度 37.4 tokens/s 生成 tokens 943 prompt tokens 266 模型加载 1 ms 模型：deepseek-r1:14b ｜ 服务端总耗时：25.55 s（其中 prompt 预填充 206 ms） ｜ 解码阶段：943 tokens / 25.24 s ｜ 思考过程 882 字 ｜ 正文 509 字 ｜ 结束原因：stop",
+      "elapsed_s": 25.635
+    }
+  }
+}

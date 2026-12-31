@@ -1,0 +1,52 @@
+{
+  "question": "qwen3:8b 的模型文件大约多大？结合显存估算笔记，它在 8192 上下文（批大小 1、FP16 KV Cache）下的 KV Cache 占用和估算总显存分别是多少？",
+  "answer": "Qwen3:8B 模型文件大小约为 40GB 左右（具体可能因版本和压缩方式略有差异）。在 8192 上下文（批大小 1、FP16 KV Cache）下，KV Cache 占用大约为 16GB，估算总显存占用约为 56GB。",
+  "steps": [
+    {
+      "index": 1,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "未启用 RAG，直接由本地模型回答（不调用任何工具）",
+      "elapsed": 0.0,
+      "round": 1
+    },
+    {
+      "index": 2,
+      "type": "final",
+      "label": "✅ 最终答案",
+      "summary": "最终答案（112 字符，无文档检索）",
+      "elapsed": 0.655,
+      "round": 1
+    }
+  ],
+  "citations": [],
+  "stats": {
+    "model": "qwen3:8b",
+    "rag_enabled": false,
+    "retrieval_mode": "none",
+    "top_k": 4,
+    "max_steps": 6,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "retrieval_tool_calls": 0,
+    "retrieval_hits": 0,
+    "fallback_used": false,
+    "prompt_tokens": 107,
+    "completion_tokens": 77,
+    "eval_duration_ns": 587516000,
+    "tokens_per_second": 131.06,
+    "steps_count": 2,
+    "citation_check": {
+      "cited": [],
+      "unmatched": [],
+      "count": 0,
+      "all_grounded": true
+    },
+    "elapsed": 0.655
+  },
+  "final": true,
+  "status": "done",
+  "model": "qwen3:8b",
+  "mode": "none",
+  "rag_enabled": false
+}

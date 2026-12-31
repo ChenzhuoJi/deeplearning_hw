@@ -1,0 +1,680 @@
+{
+  "generated_at": "2026-12-21 20:21:30",
+  "host": "http://127.0.0.1:11434",
+  "meta": {
+    "version": "0.40.25",
+    "models": [
+      {
+        "name": "bge-m3:latest",
+        "size_bytes": 1157672605,
+        "size_gb": 1.16,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "bert",
+          "families": [
+            "bert"
+          ],
+          "parameter_size": "566.70M",
+          "quantization_level": "F16",
+          "context_length": 8192,
+          "embedding_length": 1024,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "embedding"
+        ]
+      },
+      {
+        "name": "deepseek-r1:14b",
+        "size_bytes": 8988112209,
+        "size_gb": 8.99,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "14.8B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 5120,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "tools",
+          "thinking",
+          "completion"
+        ]
+      },
+      {
+        "name": "nomic-embed-text:latest",
+        "size_bytes": 274302450,
+        "size_gb": 0.27,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "nomic-bert",
+          "families": [
+            "nomic-bert"
+          ],
+          "parameter_size": "137M",
+          "quantization_level": "F16",
+          "context_length": 2048,
+          "embedding_length": 768,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "embedding"
+        ]
+      },
+      {
+        "name": "qwen3:8b",
+        "size_bytes": 5225388164,
+        "size_gb": 5.23,
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 4096,
+          "runner": "ggml"
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    ],
+    "show:deepseek-r1:14b": {
+      "capabilities": [
+        "tools",
+        "thinking",
+        "completion"
+      ],
+      "template": "{% if not add_generation_prompt is defined %}{% set add_generation_prompt = false %}{% endif %}{% set ns = namespace(is_first=false, is_tool=false, is_output_first=true, system_prompt='') %}{%- for message in messages %}{%- if message['role'] == 'system' %}{% set ns.system_prompt = message['content'] %}{%- endif %}{%- endfor %}{{bos_token}}{{ns.system_prompt}}{%- for message in messages %}{%- if message['role'] == 'user' %}{%- set ns.is_tool = false -%}{{'<｜User｜>' + message['content']}}{%- endif %}{%- if message['role'] == 'assistant' and message['content'] is none %}{%- set ns.is_tool = false -%}{%- for tool in message['tool_calls']%}{%- if not ns.is_first %}{{'<｜Assistant｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>' + tool['type'] + '<｜tool▁sep｜>' + tool['function']['name'] + '\\n' + '```json' + '\\n' + tool['function']['arguments'] + '\\n' + '```' + '<｜tool▁call▁end｜>'}}{%- set ns.is_first = true -%}{%- else %}{{'\\n' + '<｜tool▁call▁begin｜>' + tool['type'] + '<｜tool▁sep｜>' + tool['function']['name'] + '\\n' + '```json' + '\\n' + tool['function']['arguments'] + '\\n' + '```' + '<｜tool▁call▁end｜>'}}{{'<｜tool▁calls▁end｜><｜end▁of▁sentence｜>'}}{%- endif %}{%- endfor %}{%- endif %}{%- if message['role'] == 'assistant' and message['content'] is not none %}{%- if ns.is_tool %}{{'<｜tool▁outputs▁end｜>' + message['content'] + '<｜end▁of▁sentence｜>'}}{%- set ns.is_tool = false -%}{%- else %}{% set content = message['content'] %}{% if '</think>' in content %}{% set content = content.split('</think>')[-1] %}{% endif %}{{'<｜Assistant｜>' + content + '<｜end▁of▁sentence｜>'}}{%- endif %}{%- endif %}{%- if message['role'] == 'tool' %}{%- set ns.is_tool = true -%}{%- if ns.is_output_first %}{{'<｜tool▁outputs▁begin｜><｜tool▁output▁begin｜>' + message['content'] + '<｜tool▁output▁end｜>'}}{%- set ns.is_output_first = false %}{%- else %}{{'\\n<｜tool▁output▁begin｜>' + message['content'] + '<｜tool▁output▁end｜>'}}{%- endif %}{%- endif %}{%- endfor -%}{% if ns.is_tool %}{{'<｜tool▁outputs▁end｜>'}}{% endif %}{% if add_generation_prompt and not ns.is_tool %}{{'<｜Assistant｜>'}}{% endif %}",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "14.8B",
+        "quantization_level": "Q4_K_M"
+      },
+      "model_info_keys": [
+        "general.architecture",
+        "general.basename",
+        "general.file_type",
+        "general.parameter_count",
+        "general.quantization_version",
+        "general.size_label",
+        "general.type",
+        "qwen2.attention.head_count",
+        "qwen2.attention.head_count_kv",
+        "qwen2.attention.layer_norm_rms_epsilon",
+        "qwen2.block_count",
+        "qwen2.context_length",
+        "qwen2.embedding_length",
+        "qwen2.feed_forward_length",
+        "qwen2.rope.freq_base",
+        "tokenizer.ggml.add_bos_token",
+        "tokenizer.ggml.add_eos_token",
+        "tokenizer.ggml.bos_token_id",
+        "tokenizer.ggml.eos_token_id",
+        "tokenizer.ggml.merges",
+        "tokenizer.ggml.model",
+        "tokenizer.ggml.padding_token_id",
+        "tokenizer.ggml.pre",
+        "tokenizer.ggml.token_type",
+        "tokenizer.ggml.tokens"
+      ],
+      "template_head": "{% if not add_generation_prompt is defined %}{% set add_generation_prompt = false %}{% endif %}{% set ns = namespace(is_first=false, is_tool=false, is_output_first=true, system_prompt='') %}{%- for message in messages %}{%- if message['role'] == 'system' %}{% set ns.system_prompt = message['content'] %}{%- endif %}{%- endfor %}{{bos_token}}{{ns.system_prompt}}{%- for message in messages %}{%- if m"
+    },
+    "show:qwen3:8b": {
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "template": "\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}\n{{- if and $.IsThinkSet (eq $i $lastUserIdx) }}\n   {{- if $.Think -}}\n      {{- \" \"}}/think\n   {{- else -}}\n      {{- \" \"}}/no_think\n   {{- end -}}\n{{- end }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>\n{{ range .ToolCalls }}{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n{{ end }}</tool_call>\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n{{ if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end -}}\n{{ end }}\n{{- end }}",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M"
+      },
+      "model_info_keys": [
+        "general.architecture",
+        "general.basename",
+        "general.file_type",
+        "general.license",
+        "general.parameter_count",
+        "general.quantization_version",
+        "general.size_label",
+        "general.type",
+        "qwen3.attention.head_count",
+        "qwen3.attention.head_count_kv",
+        "qwen3.attention.key_length",
+        "qwen3.attention.layer_norm_rms_epsilon",
+        "qwen3.attention.value_length",
+        "qwen3.block_count",
+        "qwen3.context_length",
+        "qwen3.embedding_length",
+        "qwen3.feed_forward_length",
+        "qwen3.rope.freq_base",
+        "tokenizer.ggml.add_bos_token",
+        "tokenizer.ggml.bos_token_id",
+        "tokenizer.ggml.eos_token_id",
+        "tokenizer.ggml.merges",
+        "tokenizer.ggml.model",
+        "tokenizer.ggml.padding_token_id",
+        "tokenizer.ggml.pre",
+        "tokenizer.ggml.token_type",
+        "tokenizer.ggml.tokens"
+      ],
+      "template_head": "\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<"
+    },
+    "ps": [
+      {
+        "name": "deepseek-r1:14b",
+        "model": "deepseek-r1:14b",
+        "size": 10404390501,
+        "digest": "c333b7232bdb521236694ffbb5f5a6b11cc45d98e9142c73123b670fca400b09",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "14.8B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-21T20:51:14.050368188+08:00",
+        "size_vram": 10404390501,
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      {
+        "name": "bge-m3:latest",
+        "model": "bge-m3:latest",
+        "size": 664000265,
+        "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "bert",
+          "families": [
+            "bert"
+          ],
+          "parameter_size": "566.70M",
+          "quantization_level": "F16"
+        },
+        "expires_at": "2026-12-21T20:51:12.58440724+08:00",
+        "size_vram": 664000265,
+        "context_length": 8192,
+        "runner": "llamacpp"
+      },
+      {
+        "name": "qwen3:8b",
+        "model": "qwen3:8b",
+        "size": 6295440588,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-21T20:50:37.109017839+08:00",
+        "size_vram": 6295440588,
+        "context_length": 8192,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "errors": {
+    "model_not_found": "模型 definitely-not-a-model:1b 不存在或尚未下载完成。请在服务器执行 `ollama pull definitely-not-a-model:1b` 后重试。（Ollama 返回：model 'definitely-not-a-model:1b' not found）",
+    "connection_error": "无法连接 Ollama 服务（http://127.0.0.1:59999）。请确认服务器上的 Ollama 已启动（/data/deeplearning_hw/scripts/start_ollama.sh），并且本机到服务器的 SSH 隧道（11434 端口）已建立。",
+    "app_missing_model_reply": "⚠️ 模型 `definitely-not-a-model:1b` 未安装或尚未下载完成。当前已安装的模型：bge-m3:latest、deepseek-r1:14b、nomic-embed-text:latest、qwen3:8b。请在服务器执行 `ollama pull` 后点击「刷新模型列表」。",
+    "splitter": {
+      "thinking": "先想一想",
+      "content": "答案是 42。",
+      "saw_tag": true
+    }
+  },
+  "app_chat": {
+    "qwen3_think_off": {
+      "content": "我是一个乐于助人的中文 AI 助手，旨在提供清晰、准确、简洁的信息和帮助。",
+      "thinking": "_（本次回答没有产生思考内容：未开启思考模式，或当前模型不输出思考过程。）_",
+      "stats_html_len": 829,
+      "n_yields": 8,
+      "elapsed_s": 0.539,
+      "state_len": 2
+    },
+    "qwen3_think_on": {
+      "content": "女生人数：45 × 60% = 27人  \n男生人数：45 - 27 = 18人  \n女生比男生多的人数：27 - 18 = **9人**  \n\n**答案：女生比男生多9人。**",
+      "thinking_head": "好的，我现在要解决这个问题：一个班有45名学生，其中60%是女生，女生比男生多多少人？让我仔细想想怎么一步步计算。\n\n首先，题目说班上有45名学生，女生占60%。那女生的人数应该是总人数乘以60%。也就是45乘以0.6。让我算一下，45乘0.6等于多少呢？嗯，45乘0.6可以拆分成40乘0.6加上5乘0.6。40乘0.6是24，5乘0.6是3，所以总共是24加3等于27。所以女生有27人。\n\n接下来，男生的人数应该是总人数减去女生的人数。总共有45人，女生27人，所以男生就是45减27，等于18人。对吗？嗯，对的，45减2，得43，再减去5，就是38？不对，等一下，45减27应该是多少呢？让我",
+      "thinking_len": 672,
+      "stats_html": "<div class=\"a2-stats\"><div class=\"a2-stat\"><span class=\"a2-stat-label\">总耗时</span><span class=\"a2-stat-value\">11.41 s</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">首 token 延迟</span><span class=\"a2-stat-value\">102 ms</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">生成速度</span><span class=\"a2-stat-value\">48.7 <small>tokens/s</small></span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">生成 tokens</span><span class=\"a2-stat-value\">553</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">prompt tokens</span><span class=\"a2-stat-value\">68</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">模型加载</span><span class=\"a2-stat-value\">2 ms</span></div><div class=\"a2-stats-note\">模型：qwen3:8b ｜ 服务端总耗时：11.41 s（其中 prompt 预填充 47 ms） ｜ 解码阶段：553 tokens / 11.35 s ｜ 思考过程 673 字 ｜ 正文 89 字 ｜ 结束原因：stop</div></div>",
+      "n_yields": 130,
+      "elapsed_s": 11.414
+    },
+    "qwen3_multi_turn": {
+      "turn1_answer": "你好，小明！很高兴认识你。知道你喜欢 Python，这是非常棒的选择！如果你有任何编程相关的问题，或者需要帮助，随时告诉我哦！😊",
+      "turn2_question": "我叫什么名字？我最喜欢的编程语言是什么？请直接回答。",
+      "turn2_answer": "你叫小明，最喜欢的编程语言是 Python。",
+      "state_len": 4,
+      "elapsed2_s": 0.315
+    },
+    "deepseek_r1_math": {
+      "content": "我们需要找出笼子里鸡和兔子的数量。已知：\n\n- 总共有35个头。\n- 总共有94只脚。\n\n**解题步骤：**\n\n1. **设变量：**\n   - 设鸡的数量为 \\( x \\) 只。\n   - 设兔子的数量为 \\( y \\) 只。\n\n2. **根据头的数量建立方程：**\n   每只动物都有一个头，因此：\n   \\[\n   x + y = 35\n   \\]\n\n3. **根据脚的数量建立方程：**\n   - 每只鸡有2只脚。\n   - 每只兔子有4只脚。\n   因此，脚的总数为：\n   \\[\n   2x + 4y = 94\n   \\]\n\n4. **解方程组：**\n   \\[\n   \\begin{cases}\n   x + y = 35 \\quad \\text{(1)} \\\\\n   2x + 4y = 94 \\quad \\text{(2)}\n   \\end{cases}\n   \\]\n\n   - 将方程（1）乘以2，得到：\n     \\[\n     2x + 2y = 70 \\quad \\text{(3)}\n     \\]\n   \n   - 用方程（2）减去方程（3）：\n     \\[\n     (2x + 4y) - (2x + 2y) = 94 - 70\n     \\]\n     \\[\n     2y = 24\n     \\]\n     \\[\n     y = 12\n     \\]\n   \n   - 将 \\( y = 12 \\) 代入方程（1）：\n     \\[\n     x + 12 = 35\n     \\]\n     \\[\n     x = 23\n     \\]\n\n**结论：**\n\\[\n\\boxed{\\text{鸡有23只，兔子有12只。}}\n\\]",
+      "thinking_head": "首先，我需要确定鸡和兔子的总数以及它们的脚数。已知总共有35个头和94只脚。\n\n因为每个动物都有一个头，所以鸡的数量加上兔子的数量等于35。\n\n设鸡的数量为x，兔子的数量为y，那么x + y = 35。\n\n接下来，考虑脚的数量。每只鸡有2只脚，每只兔子有4只脚，所以脚的总数可以表示为2x + 4y = 94。\n\n现在，我有两个方程：\n1. x + y = 35\n2. 2x + 4y = 94\n\n为了简化计算，我可以将第二个方程除以2，得到x + 2y = 47。\n\n然后，用第一个方程减去简化后的第二个方程：\n(x + y) - (x + 2y) = 35 - 47\n这简化为 -y = -12，因此y = 12。\n\n最后，将y = 12代入第一个方程，得到x = 35 - 12 = 23。\n\n所以，鸡有23只，兔子有12只。",
+      "thinking_len": 366,
+      "stats_html": "<div class=\"a2-stats\"><div class=\"a2-stat\"><span class=\"a2-stat-label\">总耗时</span><span class=\"a2-stat-value\">23.18 s</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">首 token 延迟</span><span class=\"a2-stat-value\">221 ms</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">生成速度</span><span class=\"a2-stat-value\">30.1 <small>tokens/s</small></span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">生成 tokens</span><span class=\"a2-stat-value\">692</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">prompt tokens</span><span class=\"a2-stat-value\">61</span></div><div class=\"a2-stat\"><span class=\"a2-stat-label\">模型加载</span><span class=\"a2-stat-value\">1 ms</span></div><div class=\"a2-stats-note\">模型：deepseek-r1:14b ｜ 服务端总耗时：23.18 s（其中 prompt 预填充 74 ms） ｜ 解码阶段：692 tokens / 23.03 s ｜ 思考过程 368 字 ｜ 正文 737 字 ｜ 结束原因：stop</div></div>",
+      "n_yields": 251,
+      "elapsed_s": 23.199
+    },
+    "deepseek_r1_multi_turn": {
+      "turn1_answer": "你好，小红！很高兴你对深度学习感兴趣，这是一个非常有前景的领域。如果你在学习过程中遇到问题，随时告诉我，我会尽力帮助你解答！",
+      "turn2_answer": "你好，小红！你正在学习深度学习。",
+      "state_len": 4,
+      "elapsed2_s": 7.534
+    }
+  },
+  "cli": {
+    "cmd": "/data/deeplearning_hw/venv/bin/python /data/deeplearning_hw/projects/assignment2_llm_chat/cli_chat.py -m qwen3:8b --no-think --max-tokens 512 --json -p 用一句话解释什么是大语言模型。",
+    "returncode": 0,
+    "elapsed_s": 1.132,
+    "stderr_tail": "",
+    "result": {
+      "model": "qwen3:8b",
+      "prompt": "用一句话解释什么是大语言模型。",
+      "think_param": false,
+      "thinking": "",
+      "content": "大语言模型是通过大量文本数据训练得到的能够理解和生成自然语言的智能系统。",
+      "stats": {
+        "total_duration_ns": 858186485,
+        "load_duration_ns": 1755857,
+        "prompt_eval_count": 54,
+        "prompt_eval_duration_ns": 46508000,
+        "eval_count": 21,
+        "eval_duration_ns": 540614000,
+        "done_reason": "stop",
+        "wall_time_s": 0.8592,
+        "first_token_s": 0.3183,
+        "thinking_chars": 0,
+        "content_chars": 36,
+        "total_duration_s": 0.8582,
+        "load_duration_s": 0.0018,
+        "prompt_eval_duration_s": 0.0465,
+        "eval_duration_s": 0.5406,
+        "tokens_per_second": 38.84,
+        "prompt_tokens_per_second": 1161.09
+      },
+      "client_wall_time_s": 0.8595
+    }
+  },
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "meta: /api/version + /api/tags",
+        "ok": true,
+        "detail": "version=0.40.25, models=['bge-m3:latest', 'deepseek-r1:14b', 'nomic-embed-text:latest', 'qwen3:8b']",
+        "data": {
+          "version": "0.40.25",
+          "models": [
+            {
+              "name": "bge-m3:latest",
+              "size_bytes": 1157672605,
+              "size_gb": 1.16,
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "bert",
+                "families": [
+                  "bert"
+                ],
+                "parameter_size": "566.70M",
+                "quantization_level": "F16",
+                "context_length": 8192,
+                "embedding_length": 1024,
+                "runner": "ggml"
+              },
+              "capabilities": [
+                "embedding"
+              ]
+            },
+            {
+              "name": "deepseek-r1:14b",
+              "size_bytes": 8988112209,
+              "size_gb": 8.99,
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen2",
+                "families": [
+                  "qwen2"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M",
+                "context_length": 131072,
+                "embedding_length": 5120,
+                "runner": "ggml"
+              },
+              "capabilities": [
+                "tools",
+                "thinking",
+                "completion"
+              ]
+            },
+            {
+              "name": "nomic-embed-text:latest",
+              "size_bytes": 274302450,
+              "size_gb": 0.27,
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "nomic-bert",
+                "families": [
+                  "nomic-bert"
+                ],
+                "parameter_size": "137M",
+                "quantization_level": "F16",
+                "context_length": 2048,
+                "embedding_length": 768,
+                "runner": "ggml"
+              },
+              "capabilities": [
+                "embedding"
+              ]
+            },
+            {
+              "name": "qwen3:8b",
+              "size_bytes": 5225388164,
+              "size_gb": 5.23,
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "8.2B",
+                "quantization_level": "Q4_K_M",
+                "context_length": 40960,
+                "embedding_length": 4096,
+                "runner": "ggml"
+              },
+              "capabilities": [
+                "completion",
+                "tools",
+                "thinking"
+              ]
+            }
+          ],
+          "show:deepseek-r1:14b": {
+            "capabilities": [
+              "tools",
+              "thinking",
+              "completion"
+            ],
+            "template": "{% if not add_generation_prompt is defined %}{% set add_generation_prompt = false %}{% endif %}{% set ns = namespace(is_first=false, is_tool=false, is_output_first=true, system_prompt='') %}{%- for message in messages %}{%- if message['role'] == 'system' %}{% set ns.system_prompt = message['content'] %}{%- endif %}{%- endfor %}{{bos_token}}{{ns.system_prompt}}{%- for message in messages %}{%- if message['role'] == 'user' %}{%- set ns.is_tool = false -%}{{'<｜User｜>' + message['content']}}{%- endif %}{%- if message['role'] == 'assistant' and message['content'] is none %}{%- set ns.is_tool = false -%}{%- for tool in message['tool_calls']%}{%- if not ns.is_first %}{{'<｜Assistant｜><｜tool▁calls▁begin｜><｜tool▁call▁begin｜>' + tool['type'] + '<｜tool▁sep｜>' + tool['function']['name'] + '\\n' + '```json' + '\\n' + tool['function']['arguments'] + '\\n' + '```' + '<｜tool▁call▁end｜>'}}{%- set ns.is_first = true -%}{%- else %}{{'\\n' + '<｜tool▁call▁begin｜>' + tool['type'] + '<｜tool▁sep｜>' + tool['function']['name'] + '\\n' + '```json' + '\\n' + tool['function']['arguments'] + '\\n' + '```' + '<｜tool▁call▁end｜>'}}{{'<｜tool▁calls▁end｜><｜end▁of▁sentence｜>'}}{%- endif %}{%- endfor %}{%- endif %}{%- if message['role'] == 'assistant' and message['content'] is not none %}{%- if ns.is_tool %}{{'<｜tool▁outputs▁end｜>' + message['content'] + '<｜end▁of▁sentence｜>'}}{%- set ns.is_tool = false -%}{%- else %}{% set content = message['content'] %}{% if '</think>' in content %}{% set content = content.split('</think>')[-1] %}{% endif %}{{'<｜Assistant｜>' + content + '<｜end▁of▁sentence｜>'}}{%- endif %}{%- endif %}{%- if message['role'] == 'tool' %}{%- set ns.is_tool = true -%}{%- if ns.is_output_first %}{{'<｜tool▁outputs▁begin｜><｜tool▁output▁begin｜>' + message['content'] + '<｜tool▁output▁end｜>'}}{%- set ns.is_output_first = false %}{%- else %}{{'\\n<｜tool▁output▁begin｜>' + message['content'] + '<｜tool▁output▁end｜>'}}{%- endif %}{%- endif %}{%- endfor -%}{% if ns.is_tool %}{{'<｜tool▁outputs▁end｜>'}}{% endif %}{% if add_generation_prompt and not ns.is_tool %}{{'<｜Assistant｜>'}}{% endif %}",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen2",
+              "families": [
+                "qwen2"
+              ],
+              "parameter_size": "14.8B",
+              "quantization_level": "Q4_K_M"
+            },
+            "model_info_keys": [
+              "general.architecture",
+              "general.basename",
+              "general.file_type",
+              "general.parameter_count",
+              "general.quantization_version",
+              "general.size_label",
+              "general.type",
+              "qwen2.attention.head_count",
+              "qwen2.attention.head_count_kv",
+              "qwen2.attention.layer_norm_rms_epsilon",
+              "qwen2.block_count",
+              "qwen2.context_length",
+              "qwen2.embedding_length",
+              "qwen2.feed_forward_length",
+              "qwen2.rope.freq_base",
+              "tokenizer.ggml.add_bos_token",
+              "tokenizer.ggml.add_eos_token",
+              "tokenizer.ggml.bos_token_id",
+              "tokenizer.ggml.eos_token_id",
+              "tokenizer.ggml.merges",
+              "tokenizer.ggml.model",
+              "tokenizer.ggml.padding_token_id",
+              "tokenizer.ggml.pre",
+              "tokenizer.ggml.token_type",
+              "tokenizer.ggml.tokens"
+            ],
+            "template_head": "{% if not add_generation_prompt is defined %}{% set add_generation_prompt = false %}{% endif %}{% set ns = namespace(is_first=false, is_tool=false, is_output_first=true, system_prompt='') %}{%- for message in messages %}{%- if message['role'] == 'system' %}{% set ns.system_prompt = message['content'] %}{%- endif %}{%- endfor %}{{bos_token}}{{ns.system_prompt}}{%- for message in messages %}{%- if m"
+          },
+          "show:qwen3:8b": {
+            "capabilities": [
+              "completion",
+              "tools",
+              "thinking"
+            ],
+            "template": "\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}\n{{- if and $.IsThinkSet (eq $i $lastUserIdx) }}\n   {{- if $.Think -}}\n      {{- \" \"}}/think\n   {{- else -}}\n      {{- \" \"}}/no_think\n   {{- end -}}\n{{- end }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>\n{{ range .ToolCalls }}{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n{{ end }}</tool_call>\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n{{ if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end -}}\n{{ end }}\n{{- end }}",
+            "details": {
+              "parent_model": "",
+              "format": "gguf",
+              "family": "qwen3",
+              "families": [
+                "qwen3"
+              ],
+              "parameter_size": "8.2B",
+              "quantization_level": "Q4_K_M"
+            },
+            "model_info_keys": [
+              "general.architecture",
+              "general.basename",
+              "general.file_type",
+              "general.license",
+              "general.parameter_count",
+              "general.quantization_version",
+              "general.size_label",
+              "general.type",
+              "qwen3.attention.head_count",
+              "qwen3.attention.head_count_kv",
+              "qwen3.attention.key_length",
+              "qwen3.attention.layer_norm_rms_epsilon",
+              "qwen3.attention.value_length",
+              "qwen3.block_count",
+              "qwen3.context_length",
+              "qwen3.embedding_length",
+              "qwen3.feed_forward_length",
+              "qwen3.rope.freq_base",
+              "tokenizer.ggml.add_bos_token",
+              "tokenizer.ggml.bos_token_id",
+              "tokenizer.ggml.eos_token_id",
+              "tokenizer.ggml.merges",
+              "tokenizer.ggml.model",
+              "tokenizer.ggml.padding_token_id",
+              "tokenizer.ggml.pre",
+              "tokenizer.ggml.token_type",
+              "tokenizer.ggml.tokens"
+            ],
+            "template_head": "\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<"
+          },
+          "ps": [
+            {
+              "name": "deepseek-r1:14b",
+              "model": "deepseek-r1:14b",
+              "size": 10404390501,
+              "digest": "c333b7232bdb521236694ffbb5f5a6b11cc45d98e9142c73123b670fca400b09",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen2",
+                "families": [
+                  "qwen2"
+                ],
+                "parameter_size": "14.8B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-21T20:51:14.050368188+08:00",
+              "size_vram": 10404390501,
+              "context_length": 8192,
+              "runner": "llamacpp"
+            },
+            {
+              "name": "bge-m3:latest",
+              "model": "bge-m3:latest",
+              "size": 664000265,
+              "digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "bert",
+                "families": [
+                  "bert"
+                ],
+                "parameter_size": "566.70M",
+                "quantization_level": "F16"
+              },
+              "expires_at": "2026-12-21T20:51:12.58440724+08:00",
+              "size_vram": 664000265,
+              "context_length": 8192,
+              "runner": "llamacpp"
+            },
+            {
+              "name": "qwen3:8b",
+              "model": "qwen3:8b",
+              "size": 6295440588,
+              "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+              "details": {
+                "parent_model": "",
+                "format": "gguf",
+                "family": "qwen3",
+                "families": [
+                  "qwen3"
+                ],
+                "parameter_size": "8.2B",
+                "quantization_level": "Q4_K_M"
+              },
+              "expires_at": "2026-12-21T20:50:37.109017839+08:00",
+              "size_vram": 6295440588,
+              "context_length": 8192,
+              "runner": "llamacpp"
+            }
+          ]
+        }
+      },
+      {
+        "name": "meta: /api/show deepseek-r1:14b",
+        "ok": true,
+        "detail": "capabilities=['tools', 'thinking', 'completion'], details={'parent_model': '', 'format': 'gguf', 'family': 'qwen2', 'families': ['qwen2'], 'parameter_size': '14.8B', 'quantization_level': 'Q4_K_M'}",
+        "data": {}
+      },
+      {
+        "name": "meta: /api/show qwen3:8b",
+        "ok": true,
+        "detail": "capabilities=['completion', 'tools', 'thinking'], details={'parent_model': '', 'format': 'gguf', 'family': 'qwen3', 'families': ['qwen3'], 'parameter_size': '8.2B', 'quantization_level': 'Q4_K_M'}",
+        "data": {}
+      },
+      {
+        "name": "meta: /api/ps",
+        "ok": true,
+        "detail": "loaded=['deepseek-r1:14b', 'bge-m3:latest', 'qwen3:8b']",
+        "data": {}
+      },
+      {
+        "name": "error: 不存在的模型应抛 OllamaModelNotFoundError",
+        "ok": true,
+        "detail": "模型 definitely-not-a-model:1b 不存在或尚未下载完成。请在服务器执行 `ollama pull definitely-not-a-mo",
+        "data": {}
+      },
+      {
+        "name": "error: 无法连接应抛 OllamaConnectionError",
+        "ok": true,
+        "detail": "无法连接 Ollama 服务（http://127.0.0.1:59999）。请确认服务器上的 Ollama 已启动（/data/deeplearning_hw",
+        "data": {}
+      },
+      {
+        "name": "error: app.respond 模型缺失时返回中文提示",
+        "ok": true,
+        "detail": "⚠️ 模型 `definitely-not-a-model:1b` 未安装或尚未下载完成。当前已安装的模型：bge-m3:latest、deepseek-r1:",
+        "data": {}
+      },
+      {
+        "name": "unit: ThinkTagSplitter 跨 chunk 拆分 <think>",
+        "ok": true,
+        "detail": "thinking='先想一想', content='答案是 42。'",
+        "data": {}
+      },
+      {
+        "name": "app.respond: qwen3:8b think=False 流式产出",
+        "ok": true,
+        "detail": "content='我是一个乐于助人的中文 AI 助手，旨在提供清晰、准确、简洁的信息和帮助。'… yields=8 elapsed=0.54s",
+        "data": {}
+      },
+      {
+        "name": "app.respond: qwen3:8b think=True 思考过程与正文分离",
+        "ok": true,
+        "detail": "thinking_len=672, content='女生人数：45 × 60% = 27人  \\n男生人数：45 - 27 = 18人  \\n女生比男生多的'…",
+        "data": {}
+      },
+      {
+        "name": "app.respond: qwen3:8b 多轮对话记忆",
+        "ok": true,
+        "detail": "turn2='你叫小明，最喜欢的编程语言是 Python。'…",
+        "data": {}
+      },
+      {
+        "name": "app.clear_all(): 清空对话",
+        "ok": true,
+        "detail": "",
+        "data": {}
+      },
+      {
+        "name": "app.respond: deepseek-r1:14b 流式产出（思考与正文分离）",
+        "ok": true,
+        "detail": "thinking_len=366, content='我们需要找出笼子里鸡和兔子的数量。已知：\\n\\n- 总共有35个头。\\n- 总共有94只脚。\\n\\n**解题步'…",
+        "data": {}
+      },
+      {
+        "name": "app.respond: deepseek-r1:14b 多轮对话记忆",
+        "ok": true,
+        "detail": "turn2='你好，小红！你正在学习深度学习。'…",
+        "data": {}
+      },
+      {
+        "name": "cli_chat.py -p (--json) qwen3:8b",
+        "ok": true,
+        "detail": "elapsed=1.13s, content='大语言模型是通过大量文本数据训练得到的能够理解和生成自然语言的智能系统。'",
+        "data": {}
+      }
+    ]
+  }
+}

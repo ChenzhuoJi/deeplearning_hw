@@ -1,0 +1,122 @@
+[
+  {
+    "src": "A man in an orange hat starring at something.",
+    "ref": "Ein Mann mit einem orangefarbenen Hut, der etwas anstarrt.",
+    "hyp_greedy": "ein mann mit einem orangefarbenen hut starrt auf etwas .",
+    "hyp_beam": "ein mann mit einem orangefarbenen hut starrt auf etwas ."
+  },
+  {
+    "src": "A Boston Terrier is running on lush green grass in front of a white fence.",
+    "ref": "Ein Boston Terrier läuft über saftig-grünes Gras vor einem weißen Zaun.",
+    "hyp_greedy": "eine <unk> - weißer hund läuft vor einem grünen zaun auf grünem gras .",
+    "hyp_beam": "eine <unk> - weißer hund läuft vor einem grünen zaun auf grünem gras ."
+  },
+  {
+    "src": "A girl in karate uniform breaking a stick with a front kick.",
+    "ref": "Ein Mädchen in einem Karateanzug bricht ein Brett mit einem Tritt.",
+    "hyp_greedy": "ein mädchen in einem schwarzen trikot führt einen <unk> mit einer pistole ein .",
+    "hyp_beam": "ein mädchen in einem geblümten trikot nimmt einen <unk> mit einer pistole ."
+  },
+  {
+    "src": "Five people wearing winter jackets and helmets stand in the snow, with snowmobiles in the background.",
+    "ref": "Fünf Leute in Winterjacken und mit Helmen stehen im Schnee mit Schneemobilen im Hintergrund.",
+    "hyp_greedy": "fünf personen mit helmen und schneeschuhen stehen im hintergrund , im hintergrund ist <unk> .",
+    "hyp_beam": "fünf personen mit helmen und schneeschuhen stehen im schnee , im hintergrund ist eine <unk> zu sehen ."
+  },
+  {
+    "src": "People are fixing the roof of a house.",
+    "ref": "Leute Reparieren das Dach eines Hauses.",
+    "hyp_greedy": "leute reparieren ein haus .",
+    "hyp_beam": "leute reparieren ein haus ."
+  },
+  {
+    "src": "A man in light colored clothing photographs a group of men wearing dark suits and hats standing around a woman dressed in a strapless gown.",
+    "ref": "Ein hell gekleideter Mann fotografiert eine Gruppe von Männern in dunklen Anzügen und mit Hüten, die um eine Frau in einem trägerlosen Kleid herum stehen.",
+    "hyp_greedy": "ein mann in dunkler kleidung steht mit einer gruppe von männern und einer frau in einer <unk> umgebung .",
+    "hyp_beam": "ein mann in dunkler kleidung steht mit einer gruppe von männern und einer frau in einer <unk> umgebung ."
+  },
+  {
+    "src": "A group of people standing in front of an igloo.",
+    "ref": "Eine Gruppe von Menschen steht vor einem Iglu.",
+    "hyp_greedy": "eine gruppe von menschen steht , sitzt vor einem schild .",
+    "hyp_beam": "eine gruppe von menschen steht vor einem schild ."
+  },
+  {
+    "src": "A boy in a red uniform is attempting to avoid getting out at home plate, while the catcher in the blue uniform is attempting to catch him.",
+    "ref": "Ein Junge in einem roten Trikot versucht, die Home Base zu erreichen, während der Catcher im blauen Trikot versucht, ihn zu fangen.",
+    "hyp_greedy": "ein junge im roten trikot versucht , einen fußball zu treffen , während der fänger auf die base zu blocken .",
+    "hyp_beam": "ein junge in einem roten trikot versucht , einen fußball zu treffen , während der fänger auf die base zu blocken ."
+  },
+  {
+    "src": "A guy works on a building.",
+    "ref": "Ein Typ arbeitet an einem Gebäude.",
+    "hyp_greedy": "ein mann arbeitet an einem gebäude .",
+    "hyp_beam": "ein mann arbeitet an einem gebäude ."
+  },
+  {
+    "src": "A man in a vest is sitting in a chair and holding magazines.",
+    "ref": "Ein Mann in einer Weste sitzt auf einem Stuhl und hält Magazine.",
+    "hyp_greedy": "ein mann sitzt in einem stuhl , hält eine schachtel und hält einen hut auf einem stuhl .",
+    "hyp_beam": "ein mann sitzt in einem stuhl , hält eine weste und eine schachtel ."
+  },
+  {
+    "src": "A mother and her young song enjoying a beautiful day outside.",
+    "ref": "Eine Mutter und ihr kleiner Sohn genießen einen schönen Tag im Freien.",
+    "hyp_greedy": "eine junge , mutter und ihr ehemann vor einem schönen , genießt ihr fahrrad .",
+    "hyp_beam": "eine junge mutter und ihr ehemann vor einem schaufenster ."
+  },
+  {
+    "src": "Men playing volleyball, with one player missing the ball but hands still in the air.",
+    "ref": "Männer, die Volleyball spielen, wobei ein Mann den Ball nicht trifft, während seine Hände immer noch in der Luft sind.",
+    "hyp_greedy": "männer spielen ein <unk> ball , bei dem ball hat , und der ball im hintergrund hat sie <unk> .",
+    "hyp_beam": "männer spielen ein <unk> ball , bei dem ball hat , hat den ball in die luft ."
+  },
+  {
+    "src": "A woman holding a bowl of food in a kitchen.",
+    "ref": "Eine Frau, die in einer Küche eine Schale mit Essen hält.",
+    "hyp_greedy": "eine frau , die in der küche in einer küche etwas zutaten .",
+    "hyp_beam": "eine frau , die in der küche etwas in einer küche hält ."
+  },
+  {
+    "src": "Man sitting using tool at a table in his home.",
+    "ref": "Ein sitzender Mann, der an einem Tisch in seinem Haus mit einem Werkzeug arbeitet.",
+    "hyp_greedy": "ein mann sitzt an einem tisch auf seinem arm .",
+    "hyp_beam": "ein mann sitzt an seinem tisch auf einem <unk> ."
+  },
+  {
+    "src": "Three people sit in a cave.",
+    "ref": "Drei Leute sitzen in einer Höhle.",
+    "hyp_greedy": "drei menschen sitzen in einer warmen <unk> .",
+    "hyp_beam": "drei menschen sitzen in einer <unk> ."
+  },
+  {
+    "src": "A girl in a jean dress is walking along a raised balance beam.",
+    "ref": "Ein Mädchen in einem Jeanskleid läuft über einen erhöhten Schwebebalken.",
+    "hyp_greedy": "ein mädchen in einem kleid führt ein anderes mädchen an der kleidung entlang .",
+    "hyp_beam": "ein mädchen in einem kleid führt ein <unk> entlang ."
+  },
+  {
+    "src": "A blond holding hands with a guy in the sand.",
+    "ref": "Eine Blondine hält mit einem Mann im Sand Händchen.",
+    "hyp_greedy": "eine <unk> mann hält einen gegenstand im sand .",
+    "hyp_beam": "eine blonde person , die einen mann im sand hält ."
+  },
+  {
+    "src": "A woman in a gray sweater and black baseball cap is standing in line at a shop.",
+    "ref": "Eine Frau in einem Grauen Pulli und mit einer schwarzen Baseballmütze steht in einem Geschäft in der Schlange.",
+    "hyp_greedy": "eine frau in einer grauen jacke und einer schwarzen jeans steht an einem essensstand in der u - bahn .",
+    "hyp_beam": "eine frau in einer grau - grauen jacke steht an einem <unk> in der u - bahn ."
+  },
+  {
+    "src": "The person in the striped shirt is mountain climbing.",
+    "ref": "Die Person im gestreiften Shirt klettert auf einen Berg.",
+    "hyp_greedy": "die person im grünen hemd klettert einen berg hoch .",
+    "hyp_beam": "die person im grünen hemd klettert einen berg hoch ."
+  },
+  {
+    "src": "Two men pretend to be statutes while women look on.",
+    "ref": "Zwei Männer tun so als seien sie Statuen, während Frauen ihnen zusehen.",
+    "hyp_greedy": "zwei männer <unk> eine frau nach <unk> , während sie gleich <unk> .",
+    "hyp_beam": "zwei männer <unk> eine <unk> , während frauen zuschauen ."
+  }
+]

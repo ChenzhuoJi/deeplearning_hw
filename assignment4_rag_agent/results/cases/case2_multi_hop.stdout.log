@@ -1,0 +1,136 @@
+{
+  "question": "qwen3:8b 的模型文件大约多大？结合显存估算笔记，它在 8192 上下文（批大小 1、FP16 KV Cache）下的 KV Cache 占用和估算总显存分别是多少？",
+  "answer": "- **模型文件大小**：`qwen3:8b` 量化到 Q4_K_M 后，模型文件大小约为 **5.2 GB** [来源: 本地模型选型与显存估算.md#5]。\n\n- **KV Cache 占用**：在 8192 上下文（批大小 1、FP16 KV Cache）下，`qwen3:8b` 的 KV Cache 占用为 **1.125 GiB** [来源: 本地模型选型与显存估算.md#7]。\n\n- **估算总显存**：在 8192 上下文（批大小 1、FP16 KV Cache）下，`qwen3:8b` 的估算总显存为 **6.83 GB** [来源: 本地模型选型与显存估算.md#8]。",
+  "steps": [
+    {
+      "index": 1,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "第 1 轮：模型决定调用 1 个工具 → search_documents",
+      "elapsed": 0.614,
+      "args": {
+        "tools": [
+          "search_documents"
+        ]
+      },
+      "round": 1
+    },
+    {
+      "index": 2,
+      "type": "tool_call",
+      "label": "🔧 工具调用",
+      "summary": "search_documents({\"query\": \"qwen3:8b 模型文件大小 KV Cache 占用 显存估算\"})",
+      "elapsed": 0.0,
+      "tool": "search_documents",
+      "args": {
+        "query": "qwen3:8b 模型文件大小 KV Cache 占用 显存估算"
+      },
+      "round": 1
+    },
+    {
+      "index": 3,
+      "type": "observation",
+      "label": "👀 观察",
+      "summary": "检索（hybrid）命中 4 个片段：本地模型选型与显存估算.md#7(0.0325)、本地模型选型与显存估算.md#8(0.0320)、本地模型选型与显存估算.md#5(0.0317)、本地模型选型与显存估算.md#9(0.0310)",
+      "elapsed": 0.036,
+      "tool": "search_documents",
+      "round": 1,
+      "detail": "{\"ok\": true, \"query\": \"qwen3:8b 模型文件大小 KV Cache 占用 显存估算\", \"mode\": \"hybrid\", \"top_k\": 4, \"count\": 4, \"hits\": [{\"chunk_id\": \"本地模型选型与显存估算.md#7\", \"source\": \"本地模型选型与显存估算.md\", \"title\": \"本地模型选型与显存估算\", \"heading\": \"三、KV Cache 显存估算\", \"score\": 0.032522, \"mode\": \"hybrid\", \"vector_score\": 0.75, \"bm25_score\": 22.0214, \"text\": \"- 上下文 8192：144 KiB × 8192 = 1,179,648 KiB = 1152 MiB = **1.125 GiB**。\\n【三、KV Cache 显存估算】\\n**例 2：deepseek-r1:14b，批大小 B = 1。**\\n每 token 的 KV Cache = 2 × 48 × 8 × 128 × 2 字节 = 196,608 字节 = 192 KiB。\\n- 上下文 4096：768 MiB（0.75 GiB）；\\n- 上下文 8192：1536 MiB = **1.5 GiB**。\\n【四、总显存估算与算例】\\n总显存 ≈ 权重 + KV Cache + 运行时开销（CUDA 上下文、计算缓冲区等，经验值取 0.5～0.8GB，视觉模型还要额外加约 0.5GB 图像编码开销）。\\n| 场景 | 权重 | KV Cache | 运行时开销 | 估算总显存 |\"}, {\"chunk_id\": \"本地模型选型与显存估算.md#8\", \"source\": \"本地模型选型与显存估算.md\", \"title\": \"本地模型选型与显存估算\", \"heading\": \"四、总显存估算与算例\", \"score\": 0.032018, \"mode\": \"hybrid\", \"vector_score\": 0.8053, \"bm25_score\": 15.7362, \"text\": \"| 场景 | 权重 | KV Cache | 运行时开销 | 估算总显存 |\\n【四、总显存估算与算例】\\n| --- | --- | --- | --- | --- |\\n| qwen3:8b，Q4_K_M，4096 上下文，B=1 | 5.2 GB | 0.5625 GiB | 0.5 GB | 约 6.26 GB |\\n| qwen3:8b，Q4_K_M，8192 上下文，B=1 | 5.2 GB | 1.125 GiB | 0.5 GB | 约 **6.83 GB** |\\n| qwen3:8b，Q4_K_M，8192 上下文，B=4 | "
+    },
+    {
+      "index": 4,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "第 2 轮：已有足够信息，不再调用工具，生成最终答案",
+      "elapsed": 1.983,
+      "round": 2
+    },
+    {
+      "index": 5,
+      "type": "final",
+      "label": "✅ 最终答案",
+      "summary": "生成最终答案（297 字符）",
+      "elapsed": 0.0,
+      "round": 2
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "本地模型选型与显存估算.md#7",
+      "source": "本地模型选型与显存估算.md",
+      "title": "本地模型选型与显存估算",
+      "heading": "三、KV Cache 显存估算",
+      "score": 0.032522,
+      "vector_score": 0.75,
+      "bm25_score": 22.0214,
+      "text": "- 上下文 8192：144 KiB × 8192 = 1,179,648 KiB = 1152 MiB = **1.125 GiB**。\n【三、KV Cache 显存估算】\n**例 2：deepseek-r1:14b，批大小 B = 1。**\n每 token 的 KV Cache = 2 × 48 × 8 × 128 × 2 字节 = 196,608 字节 = 192 KiB。\n- 上下文 4096：768 MiB（0.75 GiB）；\n- 上下文 8192：1536 MiB = **1.5 GiB**。\n【四、总显存估算与算例】\n总显存 ≈ 权重 + KV Cache + 运行时开销（CUDA 上下文、计算缓冲区等，经验值取 0.5～0.8GB，视觉模型还要额外加约 0.5GB 图像编码开销）。\n| 场景 | 权重 | KV Cache | 运行时开销 | 估算总显存 |",
+      "origin": "search_documents"
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#8",
+      "source": "本地模型选型与显存估算.md",
+      "title": "本地模型选型与显存估算",
+      "heading": "四、总显存估算与算例",
+      "score": 0.032018,
+      "vector_score": 0.8053,
+      "bm25_score": 15.7362,
+      "text": "| 场景 | 权重 | KV Cache | 运行时开销 | 估算总显存 |\n【四、总显存估算与算例】\n| --- | --- | --- | --- | --- |\n| qwen3:8b，Q4_K_M，4096 上下文，B=1 | 5.2 GB | 0.5625 GiB | 0.5 GB | 约 6.26 GB |\n| qwen3:8b，Q4_K_M，8192 上下文，B=1 | 5.2 GB | 1.125 GiB | 0.5 GB | 约 **6.83 GB** |\n| qwen3:8b，Q4_K_M，8192 上下文，B=4 | 5.2 GB | 4.5 GiB | 0.5 GB | 约 10.2 GB |\n| deepseek-r1:14b，Q4_K_M，8192 上下文，B=1 | 9.0 GB | 1.5 GiB | 0.6 GB | 约 **11.1 GB** |",
+      "origin": "search_documents"
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#5",
+      "source": "本地模型选型与显存估算.md",
+      "title": "本地模型选型与显存估算",
+      "heading": "三、KV Cache 显存估算",
+      "score": 0.031746,
+      "vector_score": 0.7324,
+      "bm25_score": 21.0501,
+      "text": "量化到 Q4_K_M 后分别降到 5.2GB 和 9.0GB，约为 FP16 的 32% 和 30%，这也是 40GB 显卡能同时驻留多模型的关键。\n【三、KV Cache 显存估算】\n推理时，已经生成的每个 token 在每个注意力层都要缓存 Key 和 Value 向量，这部分显存称为 KV Cache。对于分组查询注意力（GQA）模型，估算公式为：\nKV Cache 字节数 = 2（K 和 V）× 层数 L × KV 头数 H_kv × 每头维度 d_head × 序列长度 S × 批大小 B × 每元素字节数。\n其中 FP16 缓存的每元素字节数为 2。两个主模型的规格：\n- `qwen3:8b`：L = 36 层，H_kv = 8，d_head = 128；\n- `deepseek-r1:14b`：L = 48 层，H_kv = 8，d_head = 128。\n**例 1：qwen3:8b，批大小 B = 1。**",
+      "origin": "search_documents"
+    },
+    {
+      "chunk_id": "本地模型选型与显存估算.md#9",
+      "source": "本地模型选型与显存估算.md",
+      "title": "本地模型选型与显存估算",
+      "heading": "四、总显存估算与算例",
+      "score": 0.03101,
+      "vector_score": 0.7321,
+      "bm25_score": 15.2905,
+      "text": "eepseek-r1:14b，Q4_K_M，8192 上下文，B=1 | 9.0 GB | 1.5 GiB | 0.6 GB | 约 **11.1 GB** |\n【四、总显存估算与算例】\n**算例：实验室服务器 GPU1（A100 40GB）的容量规划。**\n1. 单跑 qwen3:8b（8192 上下文）加 bge-m3 向量模型：6.83 + 1.2 = 8.03 GB；\n2. 同时驻留 qwen3:8b 与 deepseek-r1:14b（均为 8192 上下文，B=1），再加 bge-m3：6.83 + 11.1 + 1.2 = 19.13 GB；\n3. 若预留 2GB 显存给系统与显存碎片，还可用于批处理的空间约为 40 − 2 − 19.13 = 18.87 GB。若把批大小从 B=1 提到 B=4，qwen3:8b 的 KV Cache 从 1.125 GiB 增加到 4.5 GiB，额外多占 3.375 GiB。",
+      "origin": "search_documents"
+    }
+  ],
+  "stats": {
+    "model": "qwen3:8b",
+    "rag_enabled": true,
+    "retrieval_mode": "hybrid",
+    "top_k": 4,
+    "max_steps": 6,
+    "llm_calls": 2,
+    "tool_calls": 1,
+    "retrieval_tool_calls": 1,
+    "retrieval_hits": 4,
+    "fallback_used": false,
+    "prompt_tokens": 4296,
+    "completion_tokens": 234,
+    "eval_duration_ns": 1868968000,
+    "tokens_per_second": 125.2,
+    "steps_count": 5,
+    "citation_check": {
+      "cited": [
+        "本地模型选型与显存估算.md#5",
+        "本地模型选型与显存估算.md#7",
+        "本地模型选型与显存估算.md#8"
+      ],
+      "unmatched": [],
+      "count": 3,
+      "all_grounded": true
+    },
+    "elapsed": 2.635
+  },
+  "final": true,
+  "status": "done",
+  "model": "qwen3:8b",
+  "mode": "hybrid",
+  "rag_enabled": true
+}

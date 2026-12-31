@@ -1,0 +1,52 @@
+{
+  "question": "2024 年巴黎奥运会男子 100 米自由泳冠军是谁？",
+  "answer": "2024 年巴黎奥运会男子 100 米自由泳冠军是意大利选手马尔科·波波维奇（Marco Polo）。",
+  "steps": [
+    {
+      "index": 1,
+      "type": "decision",
+      "label": "🤔 决策",
+      "summary": "未启用 RAG，直接由本地模型回答（不调用任何工具）",
+      "elapsed": 0.0,
+      "round": 1
+    },
+    {
+      "index": 2,
+      "type": "final",
+      "label": "✅ 最终答案",
+      "summary": "最终答案（51 字符，无文档检索）",
+      "elapsed": 0.31,
+      "round": 1
+    }
+  ],
+  "citations": [],
+  "stats": {
+    "model": "qwen3:8b",
+    "rag_enabled": false,
+    "retrieval_mode": "none",
+    "top_k": 4,
+    "max_steps": 6,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "retrieval_tool_calls": 0,
+    "retrieval_hits": 0,
+    "fallback_used": false,
+    "prompt_tokens": 72,
+    "completion_tokens": 33,
+    "eval_duration_ns": 248705000,
+    "tokens_per_second": 132.69,
+    "steps_count": 2,
+    "citation_check": {
+      "cited": [],
+      "unmatched": [],
+      "count": 0,
+      "all_grounded": true
+    },
+    "elapsed": 0.31
+  },
+  "final": true,
+  "status": "done",
+  "model": "qwen3:8b",
+  "mode": "none",
+  "rag_enabled": false
+}

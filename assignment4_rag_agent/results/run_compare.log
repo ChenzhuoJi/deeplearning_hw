@@ -1,0 +1,14 @@
+2026-12-21 20:43:14,279 [INFO] rag: 已加载索引：7 份文档，57 个块，维度 1024，模型 bge-m3（构建于 2026-12-21 20:42:55）
+[retrieval] summary:
+    {'mode': 'vector', 'top1_acc': 0.9091, 'hit@4': 1.0, 'mrr': 0.9545, 'keyword_coverage@4': 0.9, 'kw_full_hits': '9/10'}
+    {'mode': 'bm25', 'top1_acc': 0.8182, 'hit@4': 1.0, 'mrr': 0.9091, 'keyword_coverage@4': 0.9, 'kw_full_hits': '9/10'}
+    {'mode': 'hybrid', 'top1_acc': 0.9091, 'hit@4': 1.0, 'mrr': 0.9545, 'keyword_coverage@4': 1.0, 'kw_full_hits': '10/10'}
+[no-rag] case1_single_hop ...
+          elapsed=0.575s answer_checks=0/3
+[no-rag] case2_multi_hop ...
+          elapsed=0.655s answer_checks=0/3
+[no-rag] case3_calculator ...
+          elapsed=1.349s answer_checks=0/2
+[no-rag] case5_unrelated ...
+          elapsed=0.31s answer_checks=0/2
+[done] wrote results/retrieval_compare.{json,md}, results/no_rag_results.json, results/compare.md

@@ -1,0 +1,18 @@
+EN: A man is riding a horse on the beach.
+DE: ein mann reitet auf einem pferd am strand .
+
+EN: Two young, White males are outside near many bushes.
+DE: zwei junge weiße männer sind im freien in der nähe vieler büsche .
+
+EN: A little girl climbing into a wooden playhouse.
+DE: ein kleines mädchen klettert in ein spielhaus aus holz .
+
+EN: Several men in hard hats are operating a giant pulley system.
+DE: mehrere männer mit schutzhelmen bedienen ein <unk> .
+
+EN: A man in an orange hat starring at something.
+DE: ein mann mit einem orangefarbenen hut starrt auf etwas .
+
+EN: A group of people standing in front of a building with a clock tower.
+DE: eine gruppe leute steht vor einem gebäude mit <unk> .
+

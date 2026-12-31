@@ -1,0 +1,38 @@
+🦙 本地大语言模型命令行聊天（Ollama REST 流式接口）
+   服务：http://127.0.0.1:11434  版本：0.40.25
+   已安装模型：bge-m3:latest, deepseek-r1:14b, nomic-embed-text:latest, qwen3-vl:8b, qwen3:8b
+   当前模型：qwen3:8b ｜ 思考模式：off ｜ temperature=0.7 ｜ max_tokens=1024 ｜ num_ctx=8192
+   输入 /help 查看命令，/exit 退出。
+
+你 > 🤖 qwen3:8b > 收到。
+📊 总耗时 5.99s ｜ 首 token 5.88s ｜ 生成速度 27.1 tokens/s ｜ prompt 66 tokens ｜ completion 3 tokens ｜ 模型加载 5.62s ｜ 结束原因 stop
+
+你 > 📊 总耗时 5.99s ｜ 首 token 5.88s ｜ 生成速度 27.1 tokens/s ｜ prompt 66 tokens ｜ completion 3 tokens ｜ 模型加载 5.62s ｜ 结束原因 stop
+你 > 🤖 qwen3:8b > 你叫小明。
+📊 总耗时 4.35s ｜ 首 token 4.24s ｜ 生成速度 57.2 tokens/s ｜ prompt 83 tokens ｜ completion 6 tokens ｜ 模型加载 0.00s ｜ 结束原因 stop
+
+你 > 思考模式：on 
+你 > 🤖 qwen3:8b > ──────── 思考过程 ────────
+好的，用户问1+1等于几，需要简短回答。首先，确认用户的问题是数学基础题，可能是在测试我的回答是否准确或者用户自己不确定答案。用户之前提到喜欢Python，可能是在编程环境中遇到问题，或者只是随意提问。
+
+需要确保回答简洁正确，直接给出答案。考虑到用户之前的名字是小明，可能是在练习简单的数学问题，或者想确认我的回答是否正确。也有可能用户想测试我的反应速度，所以必须快速给出正确答案。
+
+另外，用户之前要求只回复“收到”，但现在的问题需要简短回答，所以要避免多余的信息。直接回答“1+1等于2。”即可，不需要额外解释。同时保持友好，符合之前的交流风格。
+
+──────── 最终回答 ────────
+1+1等于2。
+📊 总耗时 5.27s ｜ 首 token 1.99s ｜ 生成速度 49.1 tokens/s ｜ prompt 103 tokens ｜ completion 163 tokens ｜ 模型加载 0.00s ｜ 结束原因 stop
+
+你 > 已切换模型：deepseek-r1:14b（上下文保留 3 轮）
+你 > 已清空多轮上下文。
+你 > 🤖 deepseek-r1:14b > ──────── 思考过程 ────────
+
+好，用户问1加1等于几，我得准确回答。简单直接，答案是2。不需要多余的解释，保持简洁。
+
+──────── 最终回答 ────────
+
+
+1加1等于2。
+📊 总耗时 132.81s ｜ 首 token 132.30s ｜ 生成速度 70.1 tokens/s ｜ prompt 39 tokens ｜ completion 40 tokens ｜ 模型加载 132.14s ｜ 结束原因 stop
+
+你 > 再见！
